@@ -1,0 +1,405 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="GKD 27 | Dual arm bench">
+  <compiler angle="radian" meshdir="assets" autolimits="true" inertiafromgeom="false" />
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic" iterations="40" />
+  <statistic center="0 0.12 0.33" extent="1.45" />
+  <visual>
+    <global offwidth="1600" offheight="1200" azimuth="128" elevation="-22" />
+    <quality shadowsize="2048" offsamples="4" numslices="32" />
+    <map znear="0.004" zfar="9" shadowscale="1.3" shadowclip="1.7" />
+    <headlight ambient="0.425 0.43 0.44" diffuse="0.315 0.315 0.315" specular="0.12 0.12 0.12" />
+  </visual>
+  <default>
+    <geom group="2" contype="0" conaffinity="0" />
+    <default class="physics">
+      <geom contype="1" conaffinity="1" group="3" rgba="1 0.4 0.02 0" solref=".008 1" solimp=".95 .99 .001" friction=".8 .01 .001" />
+    </default>
+  </default>
+  <custom>
+    <numeric name="tag_side_m" data="0.066" />
+  </custom>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.46 0.54 0.62" rgb2="0.8 0.851 0.89" width="256" height="1536" />
+    <mesh name="camera_graphite" file="camera_graphite.msh" inertia="shell" />
+    <mesh name="camera_steel" file="camera_steel.msh" inertia="shell" />
+    <mesh name="chassis_graphite" file="chassis_graphite.msh" inertia="shell" />
+    <mesh name="chassis_midnight" file="chassis_midnight.msh" inertia="shell" />
+    <mesh name="chassis_rubber" file="chassis_rubber.msh" inertia="shell" />
+    <mesh name="chassis_slate" file="chassis_slate.msh" inertia="shell" />
+    <mesh name="chassis_steel" file="chassis_steel.msh" inertia="shell" />
+    <mesh name="chassis_teal" file="chassis_teal.msh" inertia="shell" />
+    <mesh name="exterior_graphite" file="exterior_graphite.msh" inertia="shell" />
+    <mesh name="exterior_midnight" file="exterior_midnight.msh" inertia="shell" />
+    <mesh name="exterior_slate" file="exterior_slate.msh" inertia="shell" />
+    <mesh name="exterior_steel" file="exterior_steel.msh" inertia="shell" />
+    <mesh name="fixed_graphite" file="fixed_graphite.msh" inertia="shell" />
+    <mesh name="fixed_slate" file="fixed_slate.msh" inertia="shell" />
+    <mesh name="fixed_steel" file="fixed_steel.msh" inertia="shell" />
+    <mesh name="fore_accent" file="fore_accent.msh" inertia="shell" />
+    <mesh name="fore_graphite" file="fore_graphite.msh" inertia="shell" />
+    <mesh name="fore_porcelain" file="fore_porcelain.msh" inertia="shell" />
+    <mesh name="fore_slate" file="fore_slate.msh" inertia="shell" />
+    <mesh name="fore_steel" file="fore_steel.msh" inertia="shell" />
+    <mesh name="magnet_alloy" file="magnet_alloy.msh" inertia="shell" />
+    <mesh name="upper_accent" file="upper_accent.msh" inertia="shell" />
+    <mesh name="upper_graphite" file="upper_graphite.msh" inertia="shell" />
+    <mesh name="upper_porcelain" file="upper_porcelain.msh" inertia="shell" />
+    <mesh name="upper_slate" file="upper_slate.msh" inertia="shell" />
+    <mesh name="upper_steel" file="upper_steel.msh" inertia="shell" />
+    <mesh name="wrist_accent" file="wrist_accent.msh" inertia="shell" />
+    <mesh name="wrist_graphite" file="wrist_graphite.msh" inertia="shell" />
+    <mesh name="wrist_slate" file="wrist_slate.msh" inertia="shell" />
+    <mesh name="wrist_steel" file="wrist_steel.msh" inertia="shell" />
+    <mesh name="yaw_accent" file="yaw_accent.msh" inertia="shell" />
+    <mesh name="yaw_graphite" file="yaw_graphite.msh" inertia="shell" />
+    <mesh name="yaw_steel" file="yaw_steel.msh" inertia="shell" />
+    <material name="badge_gold" rgba="1 .55 .055 1" specular="0.7" shininess="0.48" emission="0.13" />
+    <material name="badge_lit" rgba=".03 .92 .74 1" emission="0.45" />
+    <material name="L" rgba="0.02 0.66 0.67 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="R" rgba="0.99 0.34 0.115 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="porcelain" rgba="0.79 0.83 0.87 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="graphite" rgba=".155 .185 .214 1" specular="0.45" shininess="0.26" emission="0" />
+    <material name="midnight" rgba=".095 .136 .178 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="rubber" rgba=".096 .109 .127 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="slate" rgba=".306 .362 .418 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="steel" rgba=".58 .65 .71 1" specular="0.45" shininess="0.26" emission="0" />
+    <material name="alloy" rgba=".88 .73 .49 1" specular="0.45" shininess="0.26" emission="0" />
+    <material name="teal" rgba=".11 .41 .46 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="white" rgba=".97 .975 .976 1" specular="0.08" shininess="0.26" emission="0.12" />
+    <material name="ink" rgba=".018 .022 .028 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="glass" rgba=".039 .125 .16 1" specular="0.45" shininess="0.5" emission="0" />
+    <material name="line" rgba=".565 .623 .664 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="rim" rgba=".28 .34 .40 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="bed" rgba=".676 .723 .756 1" specular="0.08" shininess="0.26" emission="0" />
+    <material name="background" rgba=".66 .712 .765 1" specular="0.08" shininess="0.26" emission="0" />
+    <mesh name="badge_crystal" vertex="0 0 0.095 0.03603130177 0.01492465386 0.043 0.01492465386 0.03603130177 0.043 -0.01492465386 0.03603130177 0.043 -0.03603130177 0.01492465386 0.043 -0.03603130177 -0.01492465386 0.043 -0.01492465386 -0.03603130177 0.043 0.01492465386 -0.03603130177 0.043 0.03603130177 -0.01492465386 0.043 0.02771638598 0.01148050297 0.02 0.01148050297 0.02771638598 0.02 -0.01148050297 0.02771638598 0.02 -0.02771638598 0.01148050297 0.02 -0.02771638598 -0.01148050297 0.02 -0.01148050297 -0.02771638598 0.02 0.01148050297 -0.02771638598 0.02 0.02771638598 -0.01148050297 0.02" inertia="shell" />
+  </asset>
+  <worldbody>
+    <light name="key" type="directional" pos="-0.8 0.3 1.65" dir="0.45 -0.31 -1" diffuse="0.45 0.44 0.42" specular="0.34 0.32 0.3" castshadow="true" />
+    <light name="rim" type="directional" pos="1 -1 1.3" dir="-0.69 0.46 -0.85" diffuse="0.245 0.26 0.28" specular="0.3 0.32 0.35" castshadow="false" />
+    <geom type="plane" size="0 0 0.05" pos="0 0 -0.043" material="background" />
+    <geom type="box" pos="0 0.135 -0.022" size="0.66 0.675 0.0195" material="rim" />
+    <geom type="box" pos="0 0.135 -0.002" size="0.655 0.67 0.002" material="bed" contype="1" conaffinity="3" name="bench" />
+    <geom type="box" pos="-0.6 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 -0.5 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="-0.5 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 -0.4 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="-0.4 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 -0.3 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="-0.3 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 -0.2 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="-0.2 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 -0.1 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="-0.1 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 0 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="0 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 0.1 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="0.1 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 0.2 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="0.2 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 0.3 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="0.3 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 0.4 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="0.4 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 0.5 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="0.5 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 0.6 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="box" pos="0.6 0.135 6e-05" size="0.0004 0.65 5e-05" material="line" />
+    <geom type="box" pos="0 0.7 6e-05" size="0.635 0.0004 5e-05" material="line" />
+    <geom type="cylinder" fromto="-0.628 -0.5 0 -0.628 -0.5 0.0009" size="0.008" material="slate" />
+    <geom type="cylinder" fromto="-0.628 -0.5 0.0009 -0.628 -0.5 0.0011" size="0.004" material="steel" />
+    <geom type="cylinder" fromto="-0.628 0.77 0 -0.628 0.77 0.0009" size="0.008" material="slate" />
+    <geom type="cylinder" fromto="-0.628 0.77 0.0009 -0.628 0.77 0.0011" size="0.004" material="steel" />
+    <geom type="cylinder" fromto="0.628 -0.5 0 0.628 -0.5 0.0009" size="0.008" material="slate" />
+    <geom type="cylinder" fromto="0.628 -0.5 0.0009 0.628 -0.5 0.0011" size="0.004" material="steel" />
+    <geom type="cylinder" fromto="0.628 0.77 0 0.628 0.77 0.0009" size="0.008" material="slate" />
+    <geom type="cylinder" fromto="0.628 0.77 0.0009 0.628 0.77 0.0011" size="0.004" material="steel" />
+    <geom type="box" pos="-0.17 0.498 0.00021" size="0.053 0.002 0.00015" material="L" />
+    <geom type="box" pos="-0.17 0.485 0.00021" size="0.0015 0.0125 0.00015" material="L" />
+    <geom type="box" pos="0.17 0.498 0.00021" size="0.053 0.002 0.00015" material="R" />
+    <geom type="box" pos="0.17 0.485 0.00021" size="0.0015 0.0125 0.00015" material="R" />
+    <body name="base">
+      <geom type="mesh" mesh="chassis_graphite" material="graphite" />
+      <geom type="mesh" mesh="chassis_midnight" material="midnight" />
+      <geom type="mesh" mesh="chassis_rubber" material="rubber" />
+      <geom type="mesh" mesh="chassis_slate" material="slate" />
+      <geom type="mesh" mesh="chassis_steel" material="steel" />
+      <geom type="mesh" mesh="chassis_teal" material="teal" />
+      <geom name="chassis_proxy" type="box" pos="0 0 0.125" size="0.2 0.244 0.074" class="physics" />
+      <geom name="L_side_proxy" type="box" pos="-0.23 0.02 0.153" size="0.04 0.235 0.146" class="physics" />
+      <geom name="R_side_proxy" type="box" pos="0.23 0.02 0.153" size="0.04 0.235 0.146" class="physics" />
+      <body name="static_exterior">
+        <geom type="mesh" mesh="exterior_graphite" material="graphite" group="1" />
+        <geom type="mesh" mesh="exterior_midnight" material="midnight" group="1" />
+        <geom type="mesh" mesh="exterior_slate" material="slate" group="1" />
+        <geom type="mesh" mesh="exterior_steel" material="steel" group="1" />
+      </body>
+      <body name="camera_mount" pos="8.075555135e-05 0.2064191061 0.3861722888">
+        <geom type="mesh" mesh="camera_graphite" material="graphite" />
+        <geom type="mesh" mesh="camera_steel" material="steel" />
+        <geom type="cylinder" fromto="-3.835491431e-20 9.878929244e-05 -1.551372614e-05 -4.219040575e-19 0.001086682217 -0.0001706509876" size="0.016" material="teal" />
+        <geom type="cylinder" fromto="-4.602589718e-19 0.001185471509 -0.0001861647137 -6.903884577e-19 0.001778207264 -0.0002792470706" size="0.0135" material="glass" />
+        <camera name="hik_cs016" mode="fixed" pos="-9.588728579e-19 0.002469732311 -0.0003878431536" xyaxes="1 3.221003705e-16 -4.212299841e-16 3.661603514e-16 0.1551372614 0.9878929244" fovy="34.49913739" resolution="1440 1080" />
+        <site name="optical_cv" pos="-9.588728579e-19 0.002469732311 -0.0003878431536" xyaxes="1 3.221003705e-16 -4.212299841e-16 -3.661603514e-16 -0.1551372614 -0.9878929244" size="0.001" rgba="0 0 0 0" />
+      </body>
+      <geom name="camera_proxy" type="box" pos="0 0.153 0.352" size="0.035 0.052 0.09" class="physics" />
+      <body name="badge_dock" pos="0 0.025 0.593">
+        <geom type="cylinder" fromto="0 0 -0.029 0 0 -0.019" size="0.042" material="slate" />
+        <geom type="cylinder" fromto="0 0 -0.019 0 0 -0.012" size="0.054" material="midnight" />
+        <geom type="cylinder" fromto="0 0 -0.006 0 0 -0.0005" size="0.053" material="graphite" />
+        <geom type="cylinder" fromto="0 0 -0.012 0 0 -0.006" size="0.053" material="badge_lit" name="badge_ring" />
+        <geom type="cylinder" fromto="0 0 -0.001 0 0 -0.0004" size="0.038" material="steel" />
+        <geom name="badge_pad" type="cylinder" pos="0 0 -0.0055" size="0.053 0.005" class="physics" contype="2" conaffinity="2" />
+      </body>
+    </body>
+    <camera name="overview" pos="1.28 -0.66 1.02" xyaxes="0.52 0.854 0 -0.362 0.22 0.906" fovy="39" />
+    <body name="L_base" pos="-0.17 0.04 0.3437956623">
+      <geom type="mesh" mesh="fixed_graphite" material="graphite" />
+      <geom type="mesh" mesh="fixed_slate" material="slate" />
+      <geom type="mesh" mesh="fixed_steel" material="steel" />
+      <geom name="L_pedestal" pos="0 -0.04 -0.074" type="box" size="0.05 0.12 0.074" class="physics" />
+      <geom name="L_belt_motor" pos="0 -0.108 0.0255" type="cylinder" size="0.0285 0.02825" class="physics" />
+      <body name="L_yaw" pos="0 0 0" gravcomp="1">
+        <inertial pos="0.008 0 0.074" mass="1.16" diaginertia="0.0027 0.003 0.0021" xyaxes="1 0 0 0 1 0" />
+        <joint name="L_J1" type="hinge" axis="0 0 1" range="-1.134464014 1.134464014" armature="0.032" damping="0.16" frictionloss="0.015" />
+        <geom type="mesh" mesh="yaw_accent" material="L" />
+        <geom type="mesh" mesh="yaw_graphite" material="graphite" />
+        <geom type="mesh" mesh="yaw_steel" material="steel" />
+        <geom type="capsule" name="L_hub" fromto="-0.015 8.679446051e-13 0.0874 0.015 8.679446051e-13 0.0874" size="0.046" class="physics" />
+        <body name="L_upper" pos="0 8.679446051e-13 0.0874" gravcomp="1">
+          <inertial pos="0.0012285 0.1160855477 0.09564680601" mass="0.88" diaginertia="0.0072 0.0013 0.0072" xyaxes="1 0 0 0.00195 0.1842627741 0.151820327" />
+          <joint name="L_J2" type="hinge" axis="1 0 0" range="-1.483529864 1.483529864" armature="0.0158" damping="0.16" frictionloss="0.015" />
+          <geom type="mesh" mesh="upper_accent" material="L" />
+          <geom type="mesh" mesh="upper_graphite" material="graphite" />
+          <geom type="mesh" mesh="upper_porcelain" material="porcelain" />
+          <geom type="mesh" mesh="upper_slate" material="slate" />
+          <geom type="mesh" mesh="upper_steel" material="steel" />
+          <geom type="capsule" name="L_boom" fromto="0.000351 0.03316729934 0.02732765886 0.0018135 0.1713643799 0.1411929041" size="0.028" class="physics" />
+          <geom type="capsule" name="L_elbow" fromto="-0.01705 0.1842627741 0.151820327 0.02095 0.1842627741 0.151820327" size="0.0285" class="physics" />
+          <body name="L_fore" pos="0.00195 0.1842627741 0.151820327" gravcomp="1">
+            <inertial pos="0 0.1711701899 0.02025512852" mass="0.63" diaginertia="0.0062 0.0011 0.0062" xyaxes="1 0 0 0 0.2951210171 0.00388815262" />
+            <joint name="L_J3" type="hinge" axis="1 0 0" range="-1.745329252 1.658062789" armature="0.032" damping="0.16" frictionloss="0.015" />
+            <geom type="mesh" mesh="fore_accent" material="L" />
+            <geom type="mesh" mesh="fore_graphite" material="graphite" />
+            <geom type="mesh" mesh="fore_porcelain" material="porcelain" />
+            <geom type="mesh" mesh="fore_slate" material="slate" />
+            <geom type="mesh" mesh="fore_steel" material="steel" />
+            <geom type="capsule" name="L_bracket" fromto="-5.193384611e-15 0.01120410286 0.007650711369 -3.709560437e-14 0.08002930612 0.05464793835" size="0.031" class="physics" />
+            <geom type="capsule" name="L_tube" fromto="-3.709560437e-14 0.08002930612 0.05464793835 -3.685940442e-14 0.2600834534 0.012156715" size="0.022" class="physics" />
+            <geom type="capsule" name="L_wrist_motor" fromto="-0.013 0.2951210171 0.00388815262 0.013 0.2951210171 0.00388815262" size="0.0285" class="physics" />
+            <body name="L_wrist" pos="0 0.2951210171 0.00388815262" gravcomp="1">
+              <inertial pos="-4.358492733e-19 0.01420969947 -0.07402347645" mass="0.26" diaginertia="0.00046 0.00018 0.00046" xyaxes="1 0 0 -6.661338148e-16 0.1885200593 -0.9820693393" />
+              <joint name="L_J4" type="hinge" axis="1 0 0" range="-1.658062789 2.530727415" armature="0.006" damping="0.16" frictionloss="0.015" />
+              <geom type="mesh" mesh="wrist_accent" material="L" />
+              <geom type="mesh" mesh="wrist_graphite" material="graphite" />
+              <geom type="mesh" mesh="wrist_slate" material="slate" />
+              <geom type="mesh" mesh="wrist_steel" material="steel" />
+              <geom type="capsule" name="L_plate_a" fromto="-0.031 0 0 -0.031 0.0111226835 -0.05794209102" size="0.009" class="physics" />
+              <geom type="capsule" name="L_plate_b" fromto="0.031 0 0 0.031 0.0111226835 -0.05794209102" size="0.009" class="physics" />
+              <geom name="L_magnet" type="mesh" mesh="magnet_alloy" material="alloy" />
+              <geom name="L_tool_flange" type="cylinder" zaxis="-6.661338148e-16 0.1885200593 -0.9820693393" pos="2.599483129e-17 0.0136677043 -0.0712000271" size="0.033 0.014" class="physics" />
+              <geom name="L_socket" type="cylinder" zaxis="-6.661338148e-16 0.1885200593 -0.9820693393" pos="8.342285196e-18 0.01866348587 -0.09722486459" size="0.024 0.0125" class="physics" />
+              <geom name="L_magnet_contact" type="cylinder" zaxis="-6.661338148e-16 0.1885200593 -0.9820693393" pos="6.010816844e-18 0.01932330608 -0.1006621073" size="0.01250000019 0.01" class="physics" />
+              <site name="L_tcp" pos="-6.505213035e-19 0.02120850667 -0.1104828007" xyaxes="1 0 0 0 -0.9820693393 -0.1885200593" type="sphere" size="0.002" rgba="1 1 1 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="R_base" pos="0.17 0.04 0.3407956623">
+      <geom type="mesh" mesh="fixed_graphite" material="graphite" />
+      <geom type="mesh" mesh="fixed_slate" material="slate" />
+      <geom type="mesh" mesh="fixed_steel" material="steel" />
+      <geom name="R_pedestal" pos="0 -0.04 -0.074" type="box" size="0.05 0.12 0.074" class="physics" />
+      <geom name="R_belt_motor" pos="0 -0.108 0.0255" type="cylinder" size="0.0285 0.02825" class="physics" />
+      <body name="R_yaw" pos="0 0 0" gravcomp="1">
+        <inertial pos="0.008 0 0.074" mass="1.16" diaginertia="0.0027 0.003 0.0021" xyaxes="1 0 0 0 1 0" />
+        <joint name="R_J1" type="hinge" axis="0 0 1" range="-1.134464014 1.134464014" armature="0.032" damping="0.16" frictionloss="0.015" />
+        <geom type="mesh" mesh="yaw_accent" material="R" />
+        <geom type="mesh" mesh="yaw_graphite" material="graphite" />
+        <geom type="mesh" mesh="yaw_steel" material="steel" />
+        <geom type="capsule" name="R_hub" fromto="-0.015 8.679446051e-13 0.0874 0.015 8.679446051e-13 0.0874" size="0.046" class="physics" />
+        <body name="R_upper" pos="0 8.679446051e-13 0.0874" gravcomp="1">
+          <inertial pos="0.0012285 0.1160855477 0.09564680601" mass="0.88" diaginertia="0.0072 0.0013 0.0072" xyaxes="1 0 0 0.00195 0.1842627741 0.151820327" />
+          <joint name="R_J2" type="hinge" axis="1 0 0" range="-1.483529864 1.483529864" armature="0.0158" damping="0.16" frictionloss="0.015" />
+          <geom type="mesh" mesh="upper_accent" material="R" />
+          <geom type="mesh" mesh="upper_graphite" material="graphite" />
+          <geom type="mesh" mesh="upper_porcelain" material="porcelain" />
+          <geom type="mesh" mesh="upper_slate" material="slate" />
+          <geom type="mesh" mesh="upper_steel" material="steel" />
+          <geom type="capsule" name="R_boom" fromto="0.000351 0.03316729934 0.02732765886 0.0018135 0.1713643799 0.1411929041" size="0.028" class="physics" />
+          <geom type="capsule" name="R_elbow" fromto="-0.01705 0.1842627741 0.151820327 0.02095 0.1842627741 0.151820327" size="0.0285" class="physics" />
+          <body name="R_fore" pos="0.00195 0.1842627741 0.151820327" gravcomp="1">
+            <inertial pos="0 0.1711701899 0.02025512852" mass="0.63" diaginertia="0.0062 0.0011 0.0062" xyaxes="1 0 0 0 0.2951210171 0.00388815262" />
+            <joint name="R_J3" type="hinge" axis="1 0 0" range="-1.745329252 1.658062789" armature="0.032" damping="0.16" frictionloss="0.015" />
+            <geom type="mesh" mesh="fore_accent" material="R" />
+            <geom type="mesh" mesh="fore_graphite" material="graphite" />
+            <geom type="mesh" mesh="fore_porcelain" material="porcelain" />
+            <geom type="mesh" mesh="fore_slate" material="slate" />
+            <geom type="mesh" mesh="fore_steel" material="steel" />
+            <geom type="capsule" name="R_bracket" fromto="-5.193384611e-15 0.01120410286 0.007650711369 -3.709560437e-14 0.08002930612 0.05464793835" size="0.031" class="physics" />
+            <geom type="capsule" name="R_tube" fromto="-3.709560437e-14 0.08002930612 0.05464793835 -3.685940442e-14 0.2600834534 0.012156715" size="0.022" class="physics" />
+            <geom type="capsule" name="R_wrist_motor" fromto="-0.013 0.2951210171 0.00388815262 0.013 0.2951210171 0.00388815262" size="0.0285" class="physics" />
+            <body name="R_wrist" pos="0 0.2951210171 0.00388815262" gravcomp="1">
+              <inertial pos="-4.358492733e-19 0.01420969947 -0.07402347645" mass="0.26" diaginertia="0.00046 0.00018 0.00046" xyaxes="1 0 0 -6.661338148e-16 0.1885200593 -0.9820693393" />
+              <joint name="R_J4" type="hinge" axis="1 0 0" range="-1.658062789 2.530727415" armature="0.006" damping="0.16" frictionloss="0.015" />
+              <geom type="mesh" mesh="wrist_accent" material="R" />
+              <geom type="mesh" mesh="wrist_graphite" material="graphite" />
+              <geom type="mesh" mesh="wrist_slate" material="slate" />
+              <geom type="mesh" mesh="wrist_steel" material="steel" />
+              <geom type="capsule" name="R_plate_a" fromto="-0.031 0 0 -0.031 0.0111226835 -0.05794209102" size="0.009" class="physics" />
+              <geom type="capsule" name="R_plate_b" fromto="0.031 0 0 0.031 0.0111226835 -0.05794209102" size="0.009" class="physics" />
+              <geom name="R_magnet" type="mesh" mesh="magnet_alloy" material="alloy" />
+              <geom name="R_tool_flange" type="cylinder" zaxis="-6.661338148e-16 0.1885200593 -0.9820693393" pos="2.599483129e-17 0.0136677043 -0.0712000271" size="0.033 0.014" class="physics" />
+              <geom name="R_socket" type="cylinder" zaxis="-6.661338148e-16 0.1885200593 -0.9820693393" pos="8.342285196e-18 0.01866348587 -0.09722486459" size="0.024 0.0125" class="physics" />
+              <geom name="R_magnet_contact" type="cylinder" zaxis="-6.661338148e-16 0.1885200593 -0.9820693393" pos="6.010816844e-18 0.01932330608 -0.1006621073" size="0.01250000019 0.01" class="physics" />
+              <site name="R_tcp" pos="-6.505213035e-19 0.02120850667 -0.1104828007" xyaxes="1 0 0 0 -0.9820693393 -0.1885200593" type="sphere" size="0.002" rgba="1 1 1 0" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="L_target" mocap="true" pos="-0.085 0.578 0.326">
+      <geom type="box" pos="0 0.017 -0.151" size="0.011 0.012 0.1425" material="slate" group="0" />
+      <geom type="box" pos="0 0.017 -0.31" size="0.054 0.0425 0.016" material="midnight" group="0" />
+      <geom type="box" pos="0 0.017 -0.291" size="0.04 0.0305 0.003" material="L" group="0" />
+      <geom type="cylinder" fromto="-0.038 -0.01 -0.294 -0.038 -0.01 -0.29" size="0.004" material="steel" group="0" />
+      <geom type="cylinder" fromto="-0.038 0.044 -0.294 -0.038 0.044 -0.29" size="0.004" material="steel" group="0" />
+      <geom type="cylinder" fromto="0.038 -0.01 -0.294 0.038 -0.01 -0.29" size="0.004" material="steel" group="0" />
+      <geom type="cylinder" fromto="0.038 0.044 -0.294 0.038 0.044 -0.29" size="0.004" material="steel" group="0" />
+      <geom type="box" pos="0 0.01 0" size="0.054 0.0085 0.0605" material="midnight" group="0" />
+      <geom type="box" pos="0 0 0" size="0.0505 0.002 0.057" material="L" group="0" />
+      <geom type="box" pos="0 0.019 0.039" size="0.0405 0.001 0.004" material="L" group="0" />
+      <geom type="box" pos="0 0.0195 -0.001" size="0.0035 0.001 0.016" material="L" group="0" />
+      <geom type="box" pos="0 -0.003 0" size="0.046 0.001 0.046" material="white" group="0" />
+      <geom name="L_panel" type="box" size="0.054 0.011 0.0605" pos="0 0.007 0" class="physics" />
+      <geom name="L_post" type="box" size="0.011 0.012 0.1425" pos="0 0.017 -0.151" class="physics" />
+      <geom type="box" pos="-0.0275 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0055 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0055 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0165 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0275 -0.0041 0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0165 -0.0041 0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0275 -0.0041 0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0165 -0.0041 0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0275 -0.0041 -0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 -0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0055 -0.0041 -0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0055 -0.0041 -0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0165 -0.0041 -0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 -0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0275 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0055 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0055 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0165 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0275 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0055 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0055 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0165 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <site name="tag_17" pos="0 -0.0042 0" xyaxes="1 0 0 0 0 1" size="0.001" rgba="0 0 0 0" />
+      <geom type="cylinder" fromto="-0.044 -0.002 -0.051 -0.044 -0.003 -0.051" size="0.002" material="steel" group="0" />
+      <geom type="cylinder" fromto="-0.044 -0.002 0.051 -0.044 -0.003 0.051" size="0.002" material="steel" group="0" />
+      <geom type="cylinder" fromto="0.044 -0.002 -0.051 0.044 -0.003 -0.051" size="0.002" material="steel" group="0" />
+      <geom type="cylinder" fromto="0.044 -0.002 0.051 0.044 -0.003 0.051" size="0.002" material="steel" group="0" />
+    </body>
+    <body name="R_target" mocap="true" pos="0.085 0.578 0.326">
+      <geom type="box" pos="0 0.017 -0.151" size="0.011 0.012 0.1425" material="slate" group="0" />
+      <geom type="box" pos="0 0.017 -0.31" size="0.054 0.0425 0.016" material="midnight" group="0" />
+      <geom type="box" pos="0 0.017 -0.291" size="0.04 0.0305 0.003" material="R" group="0" />
+      <geom type="cylinder" fromto="-0.038 -0.01 -0.294 -0.038 -0.01 -0.29" size="0.004" material="steel" group="0" />
+      <geom type="cylinder" fromto="-0.038 0.044 -0.294 -0.038 0.044 -0.29" size="0.004" material="steel" group="0" />
+      <geom type="cylinder" fromto="0.038 -0.01 -0.294 0.038 -0.01 -0.29" size="0.004" material="steel" group="0" />
+      <geom type="cylinder" fromto="0.038 0.044 -0.294 0.038 0.044 -0.29" size="0.004" material="steel" group="0" />
+      <geom type="box" pos="0 0.01 0" size="0.054 0.0085 0.0605" material="midnight" group="0" />
+      <geom type="box" pos="0 0 0" size="0.0505 0.002 0.057" material="R" group="0" />
+      <geom type="box" pos="0 0.019 0.039" size="0.0405 0.001 0.004" material="R" group="0" />
+      <geom type="box" pos="-0.007 0.0195 -0.001" size="0.0035 0.001 0.016" material="R" group="0" />
+      <geom type="box" pos="0.007 0.0195 -0.001" size="0.0035 0.001 0.016" material="R" group="0" />
+      <geom type="box" pos="0 -0.003 0" size="0.046 0.001 0.046" material="white" group="0" />
+      <geom name="R_panel" type="box" size="0.054 0.011 0.0605" pos="0 0.007 0" class="physics" />
+      <geom name="R_post" type="box" size="0.011 0.012 0.1425" pos="0 0.017 -0.151" class="physics" />
+      <geom type="box" pos="-0.0275 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0055 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0055 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0165 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0275 -0.0041 0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0055 -0.0041 0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0165 -0.0041 0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0275 -0.0041 0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0055 -0.0041 0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0275 -0.0041 -0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 -0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0055 -0.0041 -0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 -0.0055" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0275 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0055 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0165 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 -0.0165" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0275 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0165 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="-0.0055 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0055 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0165 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <geom type="box" pos="0.0275 -0.0041 -0.0275" size="0.005505 0.0001 0.005505" material="ink" group="0" />
+      <site name="tag_27" pos="0 -0.0042 0" xyaxes="1 0 0 0 0 1" size="0.001" rgba="0 0 0 0" />
+      <geom type="cylinder" fromto="-0.044 -0.002 -0.051 -0.044 -0.003 -0.051" size="0.002" material="steel" group="0" />
+      <geom type="cylinder" fromto="-0.044 -0.002 0.051 -0.044 -0.003 0.051" size="0.002" material="steel" group="0" />
+      <geom type="cylinder" fromto="0.044 -0.002 -0.051 0.044 -0.003 -0.051" size="0.002" material="steel" group="0" />
+      <geom type="cylinder" fromto="0.044 -0.002 0.051 0.044 -0.003 0.051" size="0.002" material="steel" group="0" />
+    </body>
+    <body name="badge" pos="0 0.025 0.593">
+      <freejoint name="badge_free" />
+      <inertial pos="0 0 0.032" mass="0.1" diaginertia="0.00012 0.00012 9e-05" />
+      <geom type="cylinder" fromto="0 0 0 0 0 0.005" size="0.039" material="steel" />
+      <geom type="cylinder" fromto="0 0 0.005 0 0 0.017" size="0.044" material="midnight" />
+      <geom type="cylinder" fromto="0 0 0.017 0 0 0.02" size="0.044" material="alloy" />
+      <geom type="cylinder" fromto="0 0 0.02 0 0 0.025" size="0.034" material="graphite" />
+      <geom type="mesh" mesh="badge_crystal" material="badge_gold" />
+      <geom type="box" pos="0.044 0 0.011" size="0.0005 0.0065 0.002" material="badge_gold" euler="0 0 0" />
+      <geom type="box" pos="0.03111269837 0.03111269837 0.011" size="0.0005 0.0065 0.002" material="badge_gold" euler="0 0 0.7853981634" />
+      <geom type="box" pos="2.694222958e-18 0.044 0.011" size="0.0005 0.0065 0.002" material="badge_gold" euler="0 0 1.570796327" />
+      <geom type="box" pos="-0.03111269837 0.03111269837 0.011" size="0.0005 0.0065 0.002" material="badge_gold" euler="0 0 2.35619449" />
+      <geom type="box" pos="-0.044 5.388445916e-18 0.011" size="0.0005 0.0065 0.002" material="badge_gold" euler="0 0 3.141592654" />
+      <geom type="box" pos="-0.03111269837 -0.03111269837 0.011" size="0.0005 0.0065 0.002" material="badge_gold" euler="0 0 3.926990817" />
+      <geom type="box" pos="-8.082668874e-18 -0.044 0.011" size="0.0005 0.0065 0.002" material="badge_gold" euler="0 0 4.71238898" />
+      <geom type="box" pos="0.03111269837 -0.03111269837 0.011" size="0.0005 0.0065 0.002" material="badge_gold" euler="0 0 5.497787144" />
+      <geom name="badge_foot" type="box" pos="0 0 0.01" size="0.027 0.027 0.01" class="physics" contype="2" conaffinity="2" />
+    </body>
+    <body name="badge_handle" mocap="true" pos="0 0.025 0.593" />
+  </worldbody>
+  <actuator>
+    <position name="L_J1" joint="L_J1" kp="80" kv="5" ctrlrange="-1.134464014 1.134464014" forcerange="-9 9" />
+    <position name="L_J2" joint="L_J2" kp="145" kv="10" ctrlrange="-1.483529864 1.483529864" forcerange="-20 20" />
+    <position name="L_J3" joint="L_J3" kp="100" kv="5" ctrlrange="-1.745329252 1.658062789" forcerange="-9 9" />
+    <position name="L_J4" joint="L_J4" kp="46" kv="1.9" ctrlrange="-1.658062789 2.530727415" forcerange="-4 4" />
+    <position name="R_J1" joint="R_J1" kp="80" kv="5" ctrlrange="-1.134464014 1.134464014" forcerange="-9 9" />
+    <position name="R_J2" joint="R_J2" kp="145" kv="10" ctrlrange="-1.483529864 1.483529864" forcerange="-20 20" />
+    <position name="R_J3" joint="R_J3" kp="100" kv="5" ctrlrange="-1.745329252 1.658062789" forcerange="-9 9" />
+    <position name="R_J4" joint="R_J4" kp="46" kv="1.9" ctrlrange="-1.658062789 2.530727415" forcerange="-4 4" />
+  </actuator>
+  <equality>
+    <weld name="badge_latch" body1="badge_dock" body2="badge" active="true" relpose="0 0 0 1 0 0 0" solref=".008 1" />
+    <weld name="badge_hold" body1="badge_handle" body2="badge" active="false" relpose="0 0 0 1 0 0 0" solref=".008 1" />
+  </equality>
+  <keyframe>
+    <key name="cad" qpos="-0.3375840748 0 0 0 -0.3375840748 0 0 0 0 0.025 0.593 1 0 0 0" ctrl="-0.3375840748 0 0 0 -0.3375840748 0 0 0" />
+    <key name="ready" qpos="0.06981317008 0.471238898 -0.872664626 1.326450232 -0.06981317008 0.471238898 -0.872664626 1.326450232 0 0.025 0.593 1 0 0 0" ctrl="0.06981317008 0.471238898 -0.872664626 1.326450232 -0.06981317008 0.471238898 -0.872664626 1.326450232" />
+    <key name="inspect" qpos="-0.1685813431 -0.1238155906 -0.7997892783 2.304746229 0.1764577595 -0.1138703023 -0.8042230294 2.299234692 0 0.025 0.593 1 0 0 0" ctrl="-0.1685813431 -0.1238155906 -0.7997892783 2.304746229 0.1764577595 -0.1138703023 -0.8042230294 2.299234692" />
+  </keyframe>
+</mujoco>

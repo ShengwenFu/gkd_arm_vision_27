@@ -1,0 +1,2 @@
+# The Python CSV writer emits CRLF. Preserve exported measurements byte for byte.
+*.csv -text whitespace=cr-at-eol

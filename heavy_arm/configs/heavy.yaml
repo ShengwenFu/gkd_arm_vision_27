@@ -1,0 +1,5 @@
+# 仿真和离线回放使用同一组识别参数。相机、机械尺寸、限位由场景导出。
+calibration: mujoco.yaml
+max_reprojection_px: 1.0
+max_pair_error_m: 0.002
+hover_m: 0.048

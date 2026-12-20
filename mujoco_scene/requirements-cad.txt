@@ -1,0 +1,3 @@
+-r requirements.txt
+sldkit==0.3.3
+fast-simplification==0.2.0

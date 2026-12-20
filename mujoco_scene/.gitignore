@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.cache/
+output/
+.DS_Store
+
+# Local copy of the private chassis simulation (import via fusion_build.py)
+private_heavy/
+
+# Local source assemblies and bench footage, excluded from distribution
+private_reference/

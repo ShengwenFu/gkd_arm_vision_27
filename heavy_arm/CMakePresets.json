@@ -1,0 +1,26 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {"major": 3, "minor": 21, "patch": 0},
+  "configurePresets": [
+    {
+      "name": "dev-release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release", "BUILD_TESTING": "ON"}
+    },
+    {
+      "name": "dev-debug",
+      "inherits": "dev-release",
+      "binaryDir": "${sourceDir}/build-debug",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}
+    }
+  ],
+  "buildPresets": [
+    {"name": "dev-release", "configurePreset": "dev-release"},
+    {"name": "dev-debug", "configurePreset": "dev-debug"}
+  ],
+  "testPresets": [
+    {"name": "dev-release", "configurePreset": "dev-release", "output": {"outputOnFailure": true}},
+    {"name": "dev-debug", "configurePreset": "dev-debug", "output": {"outputOnFailure": true}}
+  ]
+}

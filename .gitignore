@@ -1,0 +1,27 @@
+# Workstation files and local settings
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+.cache/
+
+# Retain the printable marker set, skip other local exports.
+/output/*
+!/output/aruco/
+!/output/pdf/
+/output/aruco/*
+!/output/aruco/ArUco_*.png
+/output/pdf/*
+!/output/pdf/Heavy_ArUco_17_27_A4.pdf
+
+# Original assemblies, parts and local recordings are not runtime dependencies.
+*.[Ss][Ll][Dd][Aa][Ss][Mm]
+*.[Ss][Ll][Dd][Pp][Rr][Tt]
+*.[Ss][Tt][Ee][Pp]
+*.[Ss][Tt][Pp]
+/mujoco_scene/assets/vehicle_27.zip
+/mujoco_scene/preview/assembly_27_*.png
+/mujoco_scene/preview/reference/
+/mujoco_scene/preview/heavy_field_drive.mp4

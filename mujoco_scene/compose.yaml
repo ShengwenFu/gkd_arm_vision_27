@@ -1,0 +1,22 @@
+services:
+  game:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    init: true
+    shm_size: 512mb
+    ports:
+      - '127.0.0.1:8080:8080'
+    environment:
+      GKD_CONTROL_DIR: /game/GKD_Control
+    volumes:
+      - .:/game/mujoco_scene:ro
+      - type: bind
+        source: ${GKD_CONTROL_DIR:-../../GKD_Control}
+        target: /game/GKD_Control
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /game/mujoco_scene/.cache:exec,size=256m
+      - /game/GKD_Control/build:exec,size=256m
