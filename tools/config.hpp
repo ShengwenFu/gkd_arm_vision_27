@@ -31,7 +31,10 @@ struct Config
   Joints lower, upper;
 };
 
+// Replay uses the MuJoCo snapshot. A running simulation supplies its own flat scene data.
 Config load(const std::string & config_path, const std::string & scene_yaml = {});
+// Physical cameras use only the measured top-level calibration.
+Config load_real(const std::string & config_path);
 void check_transform(const Eigen::Matrix4d & transform);
 }  // namespace tools
 #endif

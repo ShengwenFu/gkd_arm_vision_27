@@ -9,7 +9,7 @@
 | 电控 → 视觉 | `127.0.0.1:11551` | `127.0.0.1:11553` | 当前八个关节角 |
 | 视觉 → 电控 | `127.0.0.1:11553` | `127.0.0.1:11551` | 目标八个关节角 |
 
-[configs/udp.yaml](configs/udp.yaml) 的默认值适合同机联调。电控先 `bind` 到 `11551`，再用同一个套接字收发。若电控从单独端口发送反馈，在 YAML 中填写 `feedback_port`。视觉只接收来自 `peer_ip` 和指定源端口的反馈，目标始终发给 `peer_ip` 的 `peer_port`。跨机使用时将 `local_ip` 改成视觉机的网卡地址，`peer_ip` 改成电控机地址。端口为项目默认值，可由双方协商修改。
+[configs/gkdheavy.yaml](configs/gkdheavy.yaml) 的默认值适合同机联调。电控先 `bind` 到 `11551`，再用同一个套接字收发。若电控从单独端口发送反馈，在 YAML 中填写 `feedback_port`。视觉只接收来自 `peer_ip` 和指定源端口的反馈，目标始终发给 `peer_ip` 的 `peer_port`。跨机使用时将 `local_ip` 改成视觉机的网卡地址，`peer_ip` 改成电控机地址。端口为项目默认值，可由双方协商修改。
 
 ## 两个方向使用相同格式
 
@@ -54,16 +54,16 @@ python3 tests/udp_loopback.py
 
 ## 启动视觉端
 
-用静态图做台架通信联调时，程序会重复使用同一张图，并向 YAML 指定的地址发送目标角。此模式应配合模拟电控使用。
+`heavy_udp` 从一份配置读取视觉、标定和通信参数。`--image` 使用 `mujoco` 段的标定，重复处理同一张仿真图，并向配置指定的地址发送目标角。此模式应配合模拟电控使用。
 
 ```sh
-./build/heavy_udp configs/heavy.yaml configs/udp.yaml --image mujoco_scene/preview/assembly/head_camera_rgb.png
+./build/heavy_udp configs/gkdheavy.yaml --image mujoco_scene/preview/assembly/head_camera_rgb.png
 ```
 
-对于能被 OpenCV 直接打开的相机，可用设备序号替代图片输入。以下命令中的 `real.yaml` 是需要另行提供的实测配置，文件格式参照 [heavy.yaml](configs/heavy.yaml)。
+对于能被 OpenCV 直接打开的相机，先在 [统一配置](configs/gkdheavy.yaml) 顶层填入本机实测的 `camera_matrix`、`distort_coeffs` 和 `T_base_camera`，再传入相机设备序号。`--camera` 不读取 `mujoco` 或 `calibration_reference` 段，缺少标定时会在打开设备前退出。
 
 ```sh
-./build/heavy_udp configs/real.yaml configs/udp.yaml --camera 0
+./build/heavy_udp configs/gkdheavy.yaml --camera 0
 ```
 
-OpenCV 采集以读取完成的单调时钟时间标记图像。项目附带的 `mujoco.yaml` 是仿真标定，实机需另测相机内外参、机械尺寸和关节零位。需要海康 MVS SDK 的相机可在采集端提供 RGB 图像，沿用 [src/heavy_udp.cpp](src/heavy_udp.cpp) 中的 `Controller::update` 和 [io/arm_udp.hpp](io/arm_udp.hpp) 的收发接口。此程序没有集成 MVS SDK。
+OpenCV 采集以读取完成的单调时钟时间标记图像。需要海康 MVS SDK 的相机可在采集端提供 RGB 图像，沿用 [src/heavy_udp.cpp](src/heavy_udp.cpp) 中的 `Controller::update` 和 [io/arm_udp.hpp](io/arm_udp.hpp) 的收发接口。当前程序尚未集成 MVS SDK，配置中的海康曝光和增益不会自动写入硬件。

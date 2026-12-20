@@ -2,7 +2,7 @@
 
 固定在头部的相机观察移动端上的两张 ArUco 码。C++ 控制器根据图像和八个实测关节角，计算双臂对准两侧圆槽所需的八个目标角。移动端在平台上平移或转动时，双臂会跟随新的槽口位置。
 
-**电控对接**看 [UDP 协议](UDP.md) 和 [端口配置](configs/udp.yaml)　·　**调试算法**看 [C++ 控制器](CONTROLLER.md)　·　**运行仿真**看 [MuJoCo 操作说明](mujoco_scene/README.md)
+**电控对接**看 [UDP 协议](UDP.md) 和 [双臂统一配置](configs/gkdheavy.yaml)　·　**调试算法**看 [C++ 控制器](CONTROLLER.md)　·　**运行仿真**看 [MuJoCo 操作说明](mujoco_scene/README.md)
 
 | 入口 | 输入 | 输出与用途 |
 | --- | --- | --- |
@@ -27,11 +27,11 @@ cmake --build --preset dev-release -j 4
 ctest --preset dev-release
 ```
 
-配置时能找到 Python 和仓库中的测试图时，CTest 应运行 5 项测试，覆盖定位和逆解、装配状态机、图片回放、UDP 传输和跟随回环。无需连接电机或相机。
+配置时能找到 Python 和仓库中的测试图时，CTest 应运行 6 项测试，覆盖相机配置隔离、定位和逆解、装配状态机、图片回放、UDP 传输和跟随回环。无需连接电机或相机。
 
 ```sh
 # 对同一张头部相机图分别做离线解算和 UDP 联调
-./build/heavy configs/heavy.yaml mujoco_scene/preview/assembly/head_camera_rgb.png
+./build/heavy configs/gkdheavy.yaml mujoco_scene/preview/assembly/head_camera_rgb.png
 python3 tests/udp_loopback.py
 ```
 
@@ -39,7 +39,7 @@ python3 tests/udp_loopback.py
 
 ## 电控如何对接
 
-使用 [configs/udp.yaml](configs/udp.yaml) 的默认值时，两个进程运行在同一台机器上。电控绑定 `11551` 后周期发送实际角，建议联调时使用 100 Hz。视觉只在产生有效目标时发包，电控可独立接收，不用逐包等待。
+使用 [configs/gkdheavy.yaml](configs/gkdheavy.yaml) 的默认值时，两个进程运行在同一台机器上。电控绑定 `11551` 后周期发送实际角，建议联调时使用 100 Hz。视觉只在产生有效目标时发包，电控可独立接收，不用逐包等待。
 
 | 数据方向 | 默认源地址 | 默认目的地址 |
 | --- | --- | --- |
@@ -71,7 +71,8 @@ mujoco_scene/.venv/bin/python -m pip install -r mujoco_scene/requirements.txt
 - [A4 打印版](output/pdf/Heavy_ArUco_17_27_A4.pdf) · [双码 PNG](output/aruco/ArUco_17_27_146x48mm.png) · [单张 17](output/aruco/ArUco_17_48mm.png) · [单张 27](output/aruco/ArUco_27_48mm.png)
 - 装配场景使用 `DICT_4X4_50`。沿车体 X 正方向依次为 ID 17 和 27。按实际尺寸打印，关闭适应纸张，核对黑码外边长 **36 mm**、白底边长 **48 mm**、两码中心距 **98 mm**。标记贴在横板中部，外侧圆槽留给机械臂。
 - 两张码须同时可见。当前算法假设移动端水平，估计 XYZ 和偏航。装配时头部应锁定在相对机械臂基座的标定位，视觉端使用固定外参，无需接收 IMU。
-- [mujoco.yaml](configs/mujoco.yaml) 保存仿真标定。实机需另测镜头内参与畸变、相机到基座外参、机械尺寸及各关节零位和正方向。`--camera` 支持 OpenCV 可直接打开的设备，海康 MVS SDK 尚未集成。仿真记录不能作为实车精度指标。
+- [gkdheavy.yaml](configs/gkdheavy.yaml) 的 `mujoco` 段保存仿真回放参数，`calibration_reference` 保留战队标定记录。该记录没有绑定这台重装的相机，程序不会将其用于实机解算。
+- 实机请在同一文件顶层填写 `camera_matrix`、`distort_coeffs` 和 `T_base_camera`，核对图像分辨率、机械尺寸、关节零位和正方向。可用 `./build/heavy --real configs/gkdheavy.yaml frame.png` 回放实拍原图。`heavy_udp --camera` 支持 OpenCV 可直接打开的设备，海康 MVS SDK 尚未集成。仿真记录不能作为实车精度指标。
 
 ## 代码入口
 

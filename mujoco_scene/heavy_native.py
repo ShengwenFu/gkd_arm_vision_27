@@ -12,7 +12,7 @@ import numpy as np
 PROJECT = Path(__file__).resolve().parents[1]
 BUILD = Path(os.environ.get("HEAVY_ARM_BUILD", PROJECT / "build")).resolve()
 LIBRARY = BUILD / ("libheavy_sim.dylib" if sys.platform == "darwin" else "libheavy_sim.so")
-CONFIG = PROJECT / "configs/heavy.yaml"
+CONFIG = PROJECT / "configs/gkdheavy.yaml"
 
 
 class _Tag(ct.Structure):

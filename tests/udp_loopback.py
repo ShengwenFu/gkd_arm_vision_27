@@ -16,7 +16,7 @@ LOCAL = "127.0.0.1"
 
 
 def verify(build, image):
-    config = ROOT / "configs/heavy.yaml"
+    config = ROOT / "configs/gkdheavy.yaml"
     csv = subprocess.check_output([build / "heavy", config, image], text=True, timeout=5)
     expected = tuple(map(float, csv.splitlines()[1].split(",")[-8:]))
     actual = PACKET.pack(0.1, -0.2, 0.3, -0.4, -0.1, 0.2, -0.3, 0.4)
@@ -27,12 +27,22 @@ def verify(build, image):
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as reserved:
             reserved.bind((LOCAL, 0))
             vision = reserved.getsockname()
-        udp = Path(tmp) / "udp.yaml"
-        udp.write_text(
-            f"local_ip: {LOCAL}\nlocal_port: {vision[1]}\n"
-            f"peer_ip: {LOCAL}\npeer_port: {peer.getsockname()[1]}\n"
-        )
-        process = subprocess.Popen([build / "heavy_udp", config, udp, "--image", image])
+        # Test the packaged single-file layout without using any configured hardware endpoints.
+        isolated = Path(tmp) / config.name
+        ports = {
+            "local_ip": LOCAL,
+            "local_port": vision[1],
+            "peer_ip": LOCAL,
+            "peer_port": peer.getsockname()[1],
+            "feedback_port": peer.getsockname()[1],
+        }
+        lines = config.read_text(encoding="utf-8").splitlines()
+        for i, line in enumerate(lines):
+            key = line.partition(":")[0].rstrip()
+            if key in ports:
+                lines[i] = f"{key}: {ports[key]}"
+        isolated.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        process = subprocess.Popen([build / "heavy_udp", isolated, "--image", image])
 
         def exchange():
             # Feedback runs faster than the 20 Hz servo. No one-to-one reply is assumed.

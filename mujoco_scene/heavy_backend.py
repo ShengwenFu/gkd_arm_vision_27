@@ -11,17 +11,19 @@ from heavy_native import ControlInput, Event, LIBRARY, NativeBackend
 from simulation import TAGS, Vision
 
 
-def scene_calibration(vision):
+def scene_calibration(vision, *, snapshot=False):
     """Only fixed calibration and kinematic geometry cross the bridge, never the part pose."""
     scene = vision.bench
     camera = camera_in_base(scene.data)
     limits = scene.arm.limits
-    cfg = {
+    optics = {
         "width": vision.width,
         "height": vision.height,
         "camera_matrix": vision.K.ravel().tolist(),
         "distort_coeffs": [0] * 5,
         "T_base_camera": camera.ravel().tolist(),
+    }
+    cfg = {
         "marker_ids": TAGS,
         "marker_side_m": vision.length,
     }
@@ -37,7 +39,14 @@ def scene_calibration(vision):
     cfg["receiver_stroke_m"] = float(STROKE)
     cfg["joint_lower_rad"] = limits[:, 0].tolist()
     cfg["joint_upper_rad"] = limits[:, 1].tolist()
-    return "".join(f"{k}: {json.dumps(v, allow_nan=False)}\n" for k, v in cfg.items())
+
+    def fields(values, indent=""):
+        return "".join(f"{indent}{k}: {json.dumps(v, allow_nan=False)}\n" for k, v in values.items())
+
+    # The in-memory C interface stays flat. Only the on-disk snapshot nests camera values.
+    if snapshot:
+        return "mujoco:\n" + fields(optics, "  ") + "\n" + fields(cfg)
+    return fields(optics) + fields(cfg)
 
 
 class FrameTags(dict):
@@ -203,8 +212,4 @@ if __name__ == "__main__":
     from arm_scene import ArmScene
 
     with Vision(ArmScene()) as vision:
-        print(
-            "# Generated from the fixed-head MuJoCo model. Simulation only.\n"
-            + scene_calibration(vision),
-            end="",
-        )
+        print(scene_calibration(vision, snapshot=True), end="")

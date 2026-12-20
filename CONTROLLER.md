@@ -2,7 +2,7 @@
 
 `gkd_arm_vision_27` 按战队 `gkd_vision_26` 的 C++17、CMake、YAML 和目录习惯组织，独立构建。`heavy_core` 包含视觉伺服和装配状态机，可脱离 Python 和 MuJoCo 运行。`heavy_sim` 把控制器接入 [MuJoCo 双臂窗口](mujoco_scene/assembly_app.py)。命令行程序 `heavy` 仅做图片和视频的离线定位、逆解与轨迹预检。两个入口都不会访问电控、相机设备或电机。
 
-独立程序 `heavy_udp` 用 UDP 接收八个实测关节角，结合双码图像发送八个目标角。运行 `python3 tests/udp_loopback.py` 可以在构建后用模拟电控验证整个收发流程。电控对接请看 [双臂关节角 UDP 接口](UDP.md) 和 [地址配置](configs/udp.yaml)。原仿真窗口和离线程序不会启动 UDP 通信。
+独立程序 `heavy_udp` 用 UDP 接收八个实测关节角，结合双码图像发送八个目标角。运行 `python3 tests/udp_loopback.py` 可以在构建后用模拟电控验证整个收发流程。电控对接请看 [双臂关节角 UDP 接口](UDP.md) 和 [地址配置](configs/gkdheavy.yaml)。原仿真窗口和离线程序不会启动 UDP 通信。
 
 ## 在仿真里使用
 
@@ -22,7 +22,7 @@
 cmake --preset dev-release
 cmake --build --preset dev-release -j 4
 ctest --preset dev-release
-./build/heavy configs/heavy.yaml mujoco_scene/preview/assembly/head_camera_rgb.png
+./build/heavy configs/gkdheavy.yaml mujoco_scene/preview/assembly/head_camera_rgb.png
 ```
 
 用 `dev-debug` 预设构建调试版，产物位于 `build-debug/`。没有 Ninja 时可以在新的构建目录使用普通 CMake 命令。
@@ -33,7 +33,7 @@ cmake --build build-local --parallel 4
 (cd build-local && ctest --output-on-failure)
 ```
 
-将最后一个图片参数换成未经裁剪的原始相机视频即可逐帧回放。`heavy` 向标准输出写 CSV，字段依次为帧号、视频时间、移动端原点 XYZ、偏航、左臂和右臂各四个悬停关节角。长度单位为米，时间单位为秒，角度单位为弧度。视频时间取自解码器。未通过双码几何检查或轨迹预检的帧会在标准错误中说明原因，无有效帧时退出码为 2，文件或配置错误时为 1。
+将最后一个图片参数换成未经裁剪的视频即可逐帧回放。默认读取仿真相机参数，回放实拍图像时使用 `./build/heavy --real configs/gkdheavy.yaml frame.png`。`heavy` 向标准输出写 CSV，字段依次为帧号、视频时间、移动端原点 XYZ、偏航、左臂和右臂各四个悬停关节角。长度单位为米，时间单位为秒，角度单位为弧度。视频时间取自解码器。未通过双码几何检查或轨迹预检的帧会在标准错误中说明原因，无有效帧时退出码为 2，文件或配置错误时为 1。
 
 ## 代码入口
 
@@ -64,16 +64,35 @@ cmake --build build-local --parallel 4
 
 ## 标定与适用范围
 
-[heavy.yaml](configs/heavy.yaml) 设置重投影误差、双码几何误差和悬停高度。`hover_m` 从吸合面起算，默认 48 mm，对应槽口上方约 33 mm。相机固定在头部，当前模型假设部件水平，使用 `DICT_4X4_50` 的 17、27 号标记。若有重复 ID 或丢失任一张码，当前观测就不能用于装配。车体坐标为 X 向右、Y 向前、Z 向上，矩阵按行存储，`T_base_camera` 将相机坐标转换到车体基座坐标。
+[gkdheavy.yaml](configs/gkdheavy.yaml) 设置重投影误差、双码几何误差和悬停高度。`hover_m` 从吸合面起算，默认 48 mm，对应槽口上方约 33 mm。相机固定在头部，当前模型假设部件水平，使用 `DICT_4X4_50` 的 17、27 号标记。若有重复 ID 或丢失任一张码，当前观测就不能用于装配。车体坐标为 X 向右、Y 向前、Z 向上，矩阵按行存储，`T_base_camera` 将相机坐标转换到车体基座坐标。
 
-仿真启动时从场景读取固定标定、标记布局、关节限位和机械几何。跟随算法从图像估计移动端位姿。离线回放使用 [mujoco.yaml](configs/mujoco.yaml) 中的仿真参数快照。旧快照需补齐入槽深度 `insert_depth_m` 和接收座行程 `receiver_stroke_m`。修改 CAD、机位或标记布局后可在项目根目录重新导出。
+### 海康相机
+
+配置沿用 `gkd_vision_26` 每台机器人一份 YAML 的结构。重装使用海康 MV-CS016-10UC，标称分辨率 1440 × 1080，像元尺寸 3.45 μm，镜头焦距 6 mm。`camera_name`、`exposure_ms`、`gain`、`vid_pid` 取自战队 `main` 分支 `c47fd2a` 的步兵、英雄和哨兵共同配置。2 ms 曝光和 16.9 增益仅供采集端参考。当前 OpenCV 入口会请求指定的图像宽高，尚未集成海康 MVS SDK，不会向设备写入曝光和增益。
+
+`calibration_reference` 保留 `gkd_vision_26` 的 `configs/calibration.yaml` 中的棋盘参数、旋转矩阵、内参和畸变。`main` 的 `c47fd2a` 和 `heavy` 的 `d1470d3` 中该文件内容一致，但无法据此确认相机和镜头与本机匹配。该记录仅供核对，控制器不会读取它来解算部件位姿。
+
+实机入口 `heavy --real` 和 `heavy_udp --camera` 读取同一文件的以下顶层字段。实测前保留 `null`，程序会在处理实拍图像或打开设备之前提示缺失的字段。
+
+| 字段 | 填写内容 |
+| --- | --- |
+| `width`、`height` | 标定时使用的原图宽高，单位为像素 |
+| `camera_matrix` | 9 个数，按行填写 `[fx, 0, cx, 0, fy, cy, 0, 0, 1]` |
+| `distort_coeffs` | OpenCV 畸变参数 `[k1, k2, p1, p2, k3]` |
+| `T_base_camera` | 头部锁定在标定位时，相机到双臂基座的 4 × 4 变换矩阵，按行填写 16 个数，平移单位为米 |
+
+### 仿真与机构参数
+
+仿真窗口从当前场景读取固定标定、标记布局、关节限位和机械几何。离线回放和 `heavy_udp --image` 使用 `mujoco` 段的仿真相机快照。实机与仿真回放共用顶层标记和机构参数，实车使用前还需核对连杆尺寸、关节限位、零位及正方向。
+
+修改 CAD、仿真机位或标记布局后，在项目根目录导出并比对快照。
 
 ```sh
-mujoco_scene/.venv/bin/python mujoco_scene/heavy_backend.py > build/mujoco.yaml
-diff -u configs/mujoco.yaml build/mujoco.yaml
+mujoco_scene/.venv/bin/python mujoco_scene/heavy_backend.py > build/scene-snapshot.txt
+sed -n '/^mujoco:$/,$p' configs/gkdheavy.yaml | diff -u - build/scene-snapshot.txt
 ```
 
-核对差异后用新快照更新 `configs/mujoco.yaml`。实车需要独立实测内参、畸变、相机到基座的外参、关节零位和机构参数。当前工程尚未接入海康实时采集、USB2CAN 和真实电磁铁反馈。离线轨迹检查仅验证采样点的逆解和关节限位，碰撞和吸合在仿真中另行验证。
+核对差异后只更新 `mujoco:` 及其下方需要变更的字段。导出内容不包含海康实机、UDP 和视觉阈值，不能用它覆盖整个配置文件。离线轨迹检查验证采样点的逆解和关节限位，碰撞和吸合在仿真中另行验证。
 
 ## 回归测试
 

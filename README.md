@@ -28,7 +28,7 @@ cmake --build --preset dev-release -j 4
 ctest --preset dev-release
 ```
 
-正常情况下会运行 5 项测试，覆盖视觉定位与逆解、装配状态机、图片回放、UDP 传输和跟随回环。测试使用仓库内的相机图像和模拟电控，无需连接实车。
+正常情况下会运行 6 项测试，覆盖相机配置隔离、视觉定位与逆解、装配状态机、图片回放、UDP 传输和跟随回环。测试使用仓库内的相机图像和模拟电控，无需连接实车。
 
 ### 在 MuJoCo 中试一次装配
 
@@ -49,17 +49,25 @@ mujoco_scene/.venv/bin/python -m pip install -r mujoco_scene/requirements.txt
 编译完成后，可以用同一张头部相机图像检查两种输出。第一条命令打印 CSV，最后 8 列是双臂悬停目标角。第二条命令模拟电控发送关节反馈，核对 UDP 返回的角度，并检查断流和恢复。
 
 ```sh
-./build/heavy configs/heavy.yaml mujoco_scene/preview/assembly/head_camera_rgb.png
+./build/heavy configs/gkdheavy.yaml mujoco_scene/preview/assembly/head_camera_rgb.png
 python3 tests/udp_loopback.py
 ```
 
-`heavy_udp` 默认在本机 `11553` 端口接收电控发来的实际关节角，向电控的 `11551` 端口返回目标角，最高 20 Hz。两个方向每包均为 32 字节，按左臂 J1–J4、右臂 J1–J4 的顺序传输 8 个小端 `float32`，单位为弧度。端口可在 [configs/udp.yaml](configs/udp.yaml) 中修改，收发条件见 [UDP 协议](UDP.md)。
+`heavy_udp` 默认在本机 `11553` 端口接收电控发来的实际关节角，向电控的 `11551` 端口返回目标角，最高 20 Hz。两个方向每包均为 32 字节，按左臂 J1–J4、右臂 J1–J4 的顺序传输 8 个小端 `float32`，单位为弧度。端口可在 [configs/gkdheavy.yaml](configs/gkdheavy.yaml) 中修改，收发条件见 [UDP 协议](UDP.md)。
 
-## 相机与标记
+## 配置与相机标定
+
+所有双臂运行参数集中在 [configs/gkdheavy.yaml](configs/gkdheavy.yaml)，包括视觉阈值、UDP 地址与端口、海康相机、标记布局、机械臂几何和关节限位。`heavy` 和 `heavy_udp` 都只需传入这一份配置。
+
+| 使用场景 | 相机参数来源 |
+| --- | --- |
+| MuJoCo 交互窗口 | 从当前场景读取相机和机构参数 |
+| `heavy` 默认回放、`heavy_udp --image` | 配置内的 `mujoco` 仿真相机快照 |
+| `heavy --real` 回放实拍图、`heavy_udp --camera` | 配置顶层的实机内参、畸变和相机到机械臂基座的外参 |
+
+`calibration_reference` 保存了 `gkd_vision_26` 的原始标定记录，尚未确认对应这台重装。实机入口要求填写本机的 `camera_matrix`、`distort_coeffs` 和 `T_base_camera`，缺项时会提示具体字段。海康采集设置和标定方法见 [控制器说明](CONTROLLER.md#标定与适用范围)。
 
 当前算法假设头部保持在标定位，移动端保持水平，取件时两张标记都在相机视野内。使用 [ArUco 标记打印页](output/pdf/Heavy_ArUco_17_27_A4.pdf) 时请选择实际尺寸打印。字典为 `DICT_4X4_50`，沿车体 X 正方向依次放置 ID 17 和 27，黑码边长 36 mm，中心距 98 mm。
-
-仓库中的 [标定参数](configs/mujoco.yaml) 来自仿真。实车接入前需要实测相机内参与畸变、相机到机械臂基座的外参，以及各关节的零位和正方向。
 
 ## 项目结构
 

@@ -70,20 +70,21 @@ void follow(const tools::Config & cfg, io::ArmUdp & udp, cv::VideoCapture & came
 
 int main(int argc, char * argv[])
 {
-  if (argc != 5 || (std::string(argv[3]) != "--image" && std::string(argv[3]) != "--camera")) {
-    fmt::print("用法 heavy_udp <视觉.yaml> <UDP.yaml> (--image <测试图> | --camera <设备序号>)\n");
+  if (argc != 4 || (std::string(argv[2]) != "--image" && std::string(argv[2]) != "--camera")) {
+    fmt::print("用法 heavy_udp <配置.yaml> (--image <测试图> | --camera <设备序号>)\n");
     return argc == 2 && std::string(argv[1]) == "--help" ? 0 : 1;
   }
   try {
-    const auto cfg = tools::load(argv[1]);
+    const bool live = std::string(argv[2]) == "--camera";
+    const auto cfg = live ? tools::load_real(argv[1]) : tools::load(argv[1]);
     cv::VideoCapture camera;
     cv::Mat bgr;
-    if (std::string(argv[3]) == "--image") {
-      bgr = cv::imread(argv[4], cv::IMREAD_COLOR | cv::IMREAD_IGNORE_ORIENTATION);
+    if (!live) {
+      bgr = cv::imread(argv[3], cv::IMREAD_COLOR | cv::IMREAD_IGNORE_ORIENTATION);
       if (bgr.empty()) throw std::runtime_error("无法读取测试图");
       fmt::print(stderr, "静态图联调模式，将按同一张图片计算并发送目标角。\n");
     } else {
-      const std::string id(argv[4]);
+      const std::string id(argv[3]);
       size_t used = 0;
       const int index = std::stoi(id, &used);
       if (index < 0 || used != id.size()) throw std::invalid_argument("相机序号无效");
@@ -93,8 +94,8 @@ int main(int argc, char * argv[])
     }
     std::signal(SIGINT, stop);
     std::signal(SIGTERM, stop);
-    io::ArmUdp udp(argv[2]);
-    fmt::print(stderr, "UDP 视觉跟随已启动，配置文件 {}。按 Ctrl+C 退出。\n", argv[2]);
+    io::ArmUdp udp(argv[1]);
+    fmt::print(stderr, "UDP 视觉跟随已启动，配置文件 {}。按 Ctrl+C 退出。\n", argv[1]);
     follow(cfg, udp, camera, bgr);
     return 0;
   } catch (const std::exception & e) {

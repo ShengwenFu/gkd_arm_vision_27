@@ -9,7 +9,8 @@
 
 const std::string keys =
   "{help h usage ? | | 输出命令行参数说明 }"
-  "{@config-path | configs/heavy.yaml | YAML 配置路径 }"
+  "{real | | 使用实机标定，默认回放 MuJoCo 图像 }"
+  "{@config-path | configs/gkdheavy.yaml | YAML 配置路径 }"
   "{@input | | 原始相机图片或视频 }";
 
 int main(int argc, char * argv[])
@@ -20,7 +21,8 @@ int main(int argc, char * argv[])
     return cli.has("help") ? 0 : 1;
   }
   try {
-    auto config = tools::load(cli.get<std::string>(0));
+    const auto path = cli.get<std::string>(0);
+    const auto config = cli.has("real") ? tools::load_real(path) : tools::load(path);
     io::Camera camera(cli.get<std::string>(1));
     vision::MarkerDetector detector(config);
     vision::PoseSolver solver(config);
