@@ -28,7 +28,7 @@
 
 双击 **[启动机械臂调试.command](启动机械臂调试.command)**。窗口默认开启「视觉跟随」。车固定在 `field.stl` 东南角的橙色平台前，移动端位于高 403 mm 的台面边缘。独立入口直接运行 [assembly_app.py](assembly_app.py)，无需编译或加载 GKD_Control、越障库和私有底盘模型。从驾驶窗口点击「机械臂」也会打开同一个练习，关闭后返回先前的驾驶状态。
 
-![移动端在台面上往复平移和转动，两只末端持续跟随外侧圆槽](preview/assembly/follow.gif)
+[![双臂吸合移动端，抬升后送入车端安装座，固定后撤臂](preview/assembly/pickup-to-install.webp)](preview/assembly/pickup-to-install.mp4?raw=true)
 
 | 想做什么 | 操作 |
 | --- | --- |
@@ -39,8 +39,6 @@
 | 看细节 | Alt（Mac 上为 Option）加左拖旋转视角，滚轮缩放，双击恢复全景。可切换到「左槽」「右槽」「安装座」。点「头部相机」查看固定支架，右侧同时显示相机采集的图像。空间方向按车体坐标系标注。 |
 | 手动调节 | 关闭「视觉跟随」或点「保持当前位置」，用滑块或数字框调 8 个关节。「双臂预备」返回初始姿态。误差为目标角减实际角。TCP 是吸附面中心，车体系 X 向右、Y 向前、Z 向上。 |
 | 暂停与重置 | 空格暂停或继续。取件前可单独点击每组电磁铁模拟断电。「换个摆位」轮换六组预设。「重置」恢复当前预设和两组电磁铁。 |
-
-[29 秒演示录像](preview/assembly/assembly.mp4) · [跟随界面](preview/assembly/follow.png) · [遮挡](preview/assembly/lost.png) · [恢复](preview/assembly/recovered.png) · [抬升](preview/assembly/lift.png) · [交接](preview/assembly/handoff.png) · [完成](preview/assembly/installed.png)
 
 ### 模型和视觉的适用范围
 
@@ -70,9 +68,7 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python verify_assembly.py --ui
 
 双击 **[启动重装驾驶.command](启动重装驾驶.command)**，在出生区按 **T**。车辆会绕过高台，进入场地中央，转向右侧 200 mm 直边，自动登台、倒车下台，停稳后交回键盘。启动时也可直接执行 `./启动重装驾驶.command --stairs`。
 
-[观看整车往返录像](preview/game/heavy_game.mp4) · [全场俯视](preview/game/field.png) · [机载视角](preview/game/onboard.png) · [下台阶](preview/game/down.png) · [逐帧数据](preview/game/trip.csv)
-
-![整车挂阶，右侧显示 GKD 轮速反馈、IMU 和两条履带的速度](preview/game/climb.png)
+[查看逐帧数据](preview/game/trip.csv)
 
 ## 驾驶和越障
 
@@ -113,7 +109,7 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python verify_assembly.py --ui
 
 机械臂调试和独立双臂仿真台可以单独运行。只有整车驾驶和涉及驾驶窗口的测试需要外部底盘仓库。默认将 `GKD_Control/` 与 `robot_arm_vision/` 放在同一层，两者独立管理。也可将环境变量 `GKD_CONTROL_DIR` 设为底盘仓库的绝对路径。
 
-首次使用请按[根目录说明](../README.md)准备 `.venv`，驾驶还需单独准备私有依赖。驾驶启动器会编译外部底盘的 `heavy` 目标，然后用 [fusion_build.py](fusion_build.py) 生成整车 XML 和本地适配库。需要 C++23 编译器、Make、CMake 3.21 以上版本以及 [requirements.txt](requirements.txt) 中的依赖。原始 `scene.xml` 和参考仓库均保持独立。
+首次使用请按[使用指南](../GUIDE.md)准备 `.venv`，驾驶还需单独准备私有依赖。驾驶启动器会编译外部底盘的 `heavy` 目标，然后用 [fusion_build.py](fusion_build.py) 生成整车 XML 和本地适配库。需要 C++23 编译器、Make、CMake 3.21 以上版本以及 [requirements.txt](requirements.txt) 中的依赖。原始 `scene.xml` 和参考仓库均保持独立。
 
 私有来源为 `Nyiuu/heavy-simulation`，锁定提交 `9b00d70c1f670be8cbba1b1a45e104658616ec1f`。本地 `private_heavy/` 和 `.cache/` 均已忽略。换机器时需保留获授权的同版 ZIP。导入器校验 SHA-256 与提交号，只提取模型和所需源码。首次启动默认查找 `~/Downloads/heavy-simulation-main.zip`，也可在下面的构建命令中给 `fusion_build.py` 加 `--archive /本地路径/文件.zip`。
 
@@ -137,8 +133,6 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python verify_heavy.py --ui
 
 双击 **[启动仿真.command](启动仿真.command)** 打开原有工作台。关节单独调节、标记板、ArUco 检测和 PnP 精度评估留在这里。场地驾驶里两臂保持预备姿态，可通过 V 查看机载相机。
 
-![仿真窗口](preview/workbench.png)
-
 ## 从这里开始
 
 1. **看整车**。保持「整车外观」开启，点「正面」查看两臂之间的上方总成。拖动场景旋转观察，滚轮缩放，双击恢复视角。外观开关只影响左侧窗口，右侧机载相机始终渲染全部可见几何。
@@ -147,7 +141,7 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python verify_heavy.py --ui
 4. **调节标记板**。试着改变横向偏移、两板中心间距和前向坐标。可从相机、世界、左右臂基座四个坐标系查看 OpenCV 的估计位置。位置误差为估计中心和仿真真值的三维直线距离。「靠近标记板」使用预录姿态，移动板子后不会自动追随。点「恢复位置」可回到预设布局。
 5. **保存数据**。点「保存这一帧」，在 `output/日期_时间_微秒/` 下得到无叠加的 `rgb.png` 和同一仿真时刻的 `frame.json`。其中有相机参数、关节状态、坐标变换、标记四角、位姿估计和误差。`ground_truth` 包含所有标记，`detections` 只包含实际检出的标记。
 
-[双臂安装](preview/arms.png) · [末端近景](preview/magnet.png) · [整车正面](preview/front.png) · [相机原图](preview/camera.png) · [遮挡示例](preview/occluded.png) · [外部视角](preview/overview.png)
+[双臂安装](preview/arms.png) · [相机原图](preview/camera.png) · [遮挡示例](preview/occluded.png) · [外部视角](preview/overview.png)
 
 ## 独立台架的机械臂和电磁铁
 
