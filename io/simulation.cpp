@@ -195,7 +195,7 @@ int heavy_control(
   return guarded([&] {
     if (
       !ctx || !in || !out || input_size != sizeof(HeavyInput) || output_size != sizeof(HeavyOutput))
-      throw std::invalid_argument("控制接口不匹配，请重新编译 heavy_arm");
+      throw std::invalid_argument("控制接口不匹配，请重新编译 heavy_sim");
     using Event = assembly::Event;
     if (in->event < 0 || in->event > static_cast<int>(Event::TogglePause))
       throw std::invalid_argument("控制事件无效");

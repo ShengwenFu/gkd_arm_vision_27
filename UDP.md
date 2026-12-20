@@ -41,7 +41,7 @@
 
 ## 本机验证
 
-在 `heavy_arm` 目录运行以下命令。测试使用独立的本机临时端口，无需启动电控或相机。
+在项目根目录运行以下命令。测试使用独立的本机临时端口，无需启动电控或相机。
 
 ```sh
 cmake --preset dev-release
@@ -50,14 +50,14 @@ ctest --preset dev-release -R heavy_udp
 python3 tests/udp_loopback.py
 ```
 
-[传输测试](tests/arm_udp_test.cpp) 检查字节顺序、异常包、收发端口分离和批量接收。[回环测试](tests/udp_loopback.py) 使用 Python 标准库模拟电控，启动 C++ 视觉进程，对照头部相机原图的离线逆解，并检查断流和恢复。回环测试需要相邻 `mujoco_scene` 的测试图，也可以通过 `--image` 传入同样标定下的双码原图。
+[传输测试](tests/arm_udp_test.cpp) 检查字节顺序、异常包、收发端口分离和批量接收。[回环测试](tests/udp_loopback.py) 使用 Python 标准库模拟电控，启动 C++ 视觉进程，对照头部相机原图的离线逆解，并检查断流和恢复。回环测试默认使用仓库中 `mujoco_scene/` 下的测试图，也可以通过 `--image` 传入同样标定下的双码原图。
 
 ## 启动视觉端
 
 用静态图做台架通信联调时，程序会重复使用同一张图，并向 YAML 指定的地址发送目标角。此模式应配合模拟电控使用。
 
 ```sh
-./build/heavy_udp configs/heavy.yaml configs/udp.yaml --image ../mujoco_scene/preview/assembly/head_camera_rgb.png
+./build/heavy_udp configs/heavy.yaml configs/udp.yaml --image mujoco_scene/preview/assembly/head_camera_rgb.png
 ```
 
 对于能被 OpenCV 直接打开的相机，可用设备序号替代图片输入。以下命令中的 `real.yaml` 是需要另行提供的实测配置，文件格式参照 [heavy.yaml](configs/heavy.yaml)。

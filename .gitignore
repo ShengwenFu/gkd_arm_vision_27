@@ -7,6 +7,10 @@ __pycache__/
 .venv/
 .cache/
 
+# Local CMake build trees and compilation database
+/build*/
+/compile_commands.json
+
 # Retain the printable marker set, skip other local exports.
 /output/*
 !/output/aruco/

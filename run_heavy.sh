@@ -6,5 +6,5 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
 cmake --build build --parallel 4
 export HEAVY_ARM_BACKEND=cpp
 export HEAVY_ARM_BUILD="$PWD/build"
-cd ../mujoco_scene
+cd mujoco_scene
 exec .venv/bin/python assembly_app.py "$@"

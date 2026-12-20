@@ -24,7 +24,7 @@
 
 ## 在橙色平台调机械臂
 
-首次使用或更新 **C++ 控制器** 后，在本目录运行 `../heavy_arm/run_heavy.sh`。之后双击原启动脚本即可，窗口顶部标明 `C++` 或 `Python`。C++ 版负责双码定位、视觉伺服、双臂逆解、关节限速和装配状态机。Python 负责仿真图像、物理反馈、执行器读写和窗口显示。构建、参数和回归命令见 [heavy_arm 使用说明](../heavy_arm/README.md)。可用 `HEAVY_ARM_BACKEND=python .venv/bin/python assembly_app.py` 运行 Python 控制器作对照。
+首次使用或更新 **C++ 控制器** 后，在本目录运行 `../run_heavy.sh`。之后双击原启动脚本即可，窗口顶部标明 `C++` 或 `Python`。C++ 版负责双码定位、视觉伺服、双臂逆解、关节限速和装配状态机。Python 负责仿真图像、物理反馈、执行器读写和窗口显示。构建、参数和回归命令见 [C++ 控制器说明](../CONTROLLER.md)。可用 `HEAVY_ARM_BACKEND=python .venv/bin/python assembly_app.py` 运行 Python 控制器作对照。
 
 双击 **[启动机械臂调试.command](启动机械臂调试.command)**。窗口默认开启「视觉跟随」。车固定在 `field.stl` 东南角的橙色平台前，移动端位于高 403 mm 的台面边缘。独立入口直接运行 [assembly_app.py](assembly_app.py)，无需编译或加载 GKD_Control、越障库和私有底盘模型。从驾驶窗口点击「机械臂」也会打开同一个练习，关闭后返回先前的驾驶状态。
 
@@ -46,8 +46,8 @@
 
 - [场景](carrier_scene.py)使用新版模型包的 69 个固定上装实例。原移动端 25 个实例中，20 个随件运动，相机与支架的 5 个实例移到固定头部。原相机下方的台面接触高度由仿真托脚保持。两外槽中心距 340 mm。接收座最终位姿由完整总装中的导向圆锥确定，俯角约 6.21°。每个槽壁用 16 段碰撞体围成，中间留空。外观网格与碰撞体分开，未验证所有 CAD 零件间的干涉。
 - [头部相机](preview/assembly/camera_fixed_head.png)装在空车图传模块的 75 × 75 mm 黑色顶板上。支架底端在顶板中心上方 22 mm，镜头下俯 17.5°，这些尺寸和角度为仿真设定。相机外壳、光心和碰撞体固定在车体上。按 6 mm 镜头计算，垂直视场角约为 34.50°。每 50 ms 仿真时间采集一张 [1440 × 1080 RGB 图像](preview/assembly/head_camera_rgb.png)。原车对照、独立台架和单独驾驶场景保持原样。
-- [两张 ArUco 码](preview/assembly/marker_locations.png)平贴在横板中央的两个银色孔上方，中心距 98 mm。沿车体 X 方向依次为 ID 17、27，黑码边长暂设 36 mm，每张用 48 × 48 × 0.5 mm 白色底片跨过孔口。两侧黑色圆槽留给机械臂。[C++ 视觉定位](../heavy_arm/tasks/vision/pose_solver.cpp)和 [Python 对照实现](arm_vision.py)使用 OpenCV 提取双码角点，先由 PnP 求初值，再用 8 个角点联合优化 XYZ 与偏航。假设移动端水平，按 CAD 偏移推算左右槽心。取件需要同时看到两张码，尚不支持无标记识槽和任意俯仰、翻滚。鼠标和演示只改变物体摆放。仿真真值用于显示、测试和物理吸合判定，跟随目标由图像确定。
-- [视觉伺服](../heavy_arm/tasks/vision/visual_servo.cpp)持续更新两侧目标，[装配状态机](../heavy_arm/tasks/assembly/assembly.cpp)根据[双臂逆解](../heavy_arm/tasks/arm/kinematics.cpp)和物理反馈推进[装配轨迹](../heavy_arm/tasks/assembly/trajectory.cpp)。[关节限速](../heavy_arm/tasks/arm/joint_reference.hpp)每 2 ms 同步推进 8 个关节的参考角，单轴上限 45°/s，MuJoCo 位置执行器提供力矩。取件要求关节误差降至 0.10° 以内且两槽在 0.8 mm 范围内稳定至少 0.25 s。入槽中若丢失标记则停止吸引并保持，恢复后先退回原槽口上方再重新对齐。若任一槽相对入槽起点移动超过 1.3 mm，同样撤回重对。C++ 自动取件时收到过期或重复的位姿帧会停止并报错，检查后可点「重新装配」。
+- [两张 ArUco 码](preview/assembly/marker_locations.png)平贴在横板中央的两个银色孔上方，中心距 98 mm。沿车体 X 方向依次为 ID 17、27，黑码边长暂设 36 mm，每张用 48 × 48 × 0.5 mm 白色底片跨过孔口。两侧黑色圆槽留给机械臂。[C++ 视觉定位](../tasks/vision/pose_solver.cpp)和 [Python 对照实现](arm_vision.py)使用 OpenCV 提取双码角点，先由 PnP 求初值，再用 8 个角点联合优化 XYZ 与偏航。假设移动端水平，按 CAD 偏移推算左右槽心。取件需要同时看到两张码，尚不支持无标记识槽和任意俯仰、翻滚。鼠标和演示只改变物体摆放。仿真真值用于显示、测试和物理吸合判定，跟随目标由图像确定。
+- [视觉伺服](../tasks/vision/visual_servo.cpp)持续更新两侧目标，[装配状态机](../tasks/assembly/assembly.cpp)根据[双臂逆解](../tasks/arm/kinematics.cpp)和物理反馈推进[装配轨迹](../tasks/assembly/trajectory.cpp)。[关节限速](../tasks/arm/joint_reference.hpp)每 2 ms 同步推进 8 个关节的参考角，单轴上限 45°/s，MuJoCo 位置执行器提供力矩。取件要求关节误差降至 0.10° 以内且两槽在 0.8 mm 范围内稳定至少 0.25 s。入槽中若丢失标记则停止吸引并保持，恢复后先退回原槽口上方再重新对齐。若任一槽相对入槽起点移动超过 1.3 mm，同样撤回重对。C++ 自动取件时收到过期或重复的位姿帧会停止并报错，检查后可点「重新装配」。
 - 双臂吸合后由物理约束带动移动端。先上抬离台，再边抬边向车身收回 30 mm，给偏转后的抬升动作留出臂展。车端交接依靠预设安装位姿、关节反馈和仿真接触状态。相机默认保留吸取前最后一次复核画面，可切到「实时画面」。
 - 磁铁数量、位置、吸力、插入深度和质量均为游戏假设。每侧暂设 6 个磁极，面对末端最后 6 mm 内按各自间隙产生一对反向力，单极上限 0.085 N。目标插入深度 14.73 mm，深度误差和偏心各不超过 1.5 mm、总间距不超过 2 mm、法向差不超过 3°，且两组完整时才锁定。每端用两个轴向 `connect` 约束保持，允许绕轴旋转。移动端暂设 160 g。没有模拟真实电磁场、饱和或脱开力。
 - 为保持关节限位，练习在车端增加了 **24 mm 滑动接收座**，属于仿真假设。交接前接收座偏差需小于等于 4 mm 和 3°。车端 `weld` 生效且偏差收敛至 1 mm 和 1° 内后释放双臂。两末端均高出槽口至少 8 mm 后接收座才回收，最后相对总装目标复核位置与角度。
@@ -107,7 +107,7 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python verify_assembly.py --ui
 
 ## 构建、验证及录像
 
-机械臂调试和独立双臂仿真台可以单独运行。只有整车驾驶和涉及驾驶窗口的测试需要外部底盘仓库。默认将 `GKD_Control/` 与 `robot_arm_vision/` 放在同一层，两者独立管理。也可将环境变量 `GKD_CONTROL_DIR` 设为底盘仓库的绝对路径。
+机械臂调试和独立双臂仿真台可以单独运行。只有整车驾驶和涉及驾驶窗口的测试需要外部底盘仓库。默认将 `GKD_Control/` 与 `gkd_arm_vision_27/` 放在同一层，两者独立管理。也可将环境变量 `GKD_CONTROL_DIR` 设为底盘仓库的绝对路径。
 
 首次使用请按[使用指南](../GUIDE.md)准备 `.venv`，驾驶还需单独准备私有依赖。驾驶启动器会编译外部底盘的 `heavy` 目标，然后用 [fusion_build.py](fusion_build.py) 生成整车 XML 和本地适配库。需要 C++23 编译器、Make、CMake 3.21 以上版本以及 [requirements.txt](requirements.txt) 中的依赖。原始 `scene.xml` 和参考仓库均保持独立。
 

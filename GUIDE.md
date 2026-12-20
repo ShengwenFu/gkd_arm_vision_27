@@ -2,7 +2,7 @@
 
 固定在头部的相机观察移动端上的两张 ArUco 码。C++ 控制器根据图像和八个实测关节角，计算双臂对准两侧圆槽所需的八个目标角。移动端在平台上平移或转动时，双臂会跟随新的槽口位置。
 
-**电控对接**看 [UDP 协议](heavy_arm/UDP.md) 和 [端口配置](heavy_arm/configs/udp.yaml)　·　**调试算法**看 [C++ 控制器](heavy_arm/README.md)　·　**运行仿真**看 [MuJoCo 操作说明](mujoco_scene/README.md)
+**电控对接**看 [UDP 协议](UDP.md) 和 [端口配置](configs/udp.yaml)　·　**调试算法**看 [C++ 控制器](CONTROLLER.md)　·　**运行仿真**看 [MuJoCo 操作说明](mujoco_scene/README.md)
 
 | 入口 | 输入 | 输出与用途 |
 | --- | --- | --- |
@@ -14,10 +14,14 @@
 
 ## 先在本机跑通一次
 
-需要支持 C++17 的编译器、CMake 3.21 及以上、Ninja、OpenCV 4.7 及以上的 4.x C++ 开发库、Eigen3、yaml-cpp 和 fmt。UDP 接口使用 POSIX 套接字。Python 3.8 及以上可运行回环测试，只用标准库。下方命令均从仓库根目录开始。
+需要支持 C++17 的编译器、CMake 3.21 及以上、Ninja、OpenCV 4.7 及以上的 4.x C++ 开发库、Eigen3、yaml-cpp 和 fmt。UDP 接口使用 POSIX 套接字。Python 3.8 及以上可运行回环测试，只用标准库。首次下载项目时运行以下命令，后续操作均从仓库根目录开始。
 
 ```sh
-cd heavy_arm
+git clone https://github.com/ShengwenFu/gkd_arm_vision_27.git
+cd gkd_arm_vision_27
+```
+
+```sh
 cmake --preset dev-release
 cmake --build --preset dev-release -j 4
 ctest --preset dev-release
@@ -27,8 +31,7 @@ ctest --preset dev-release
 
 ```sh
 # 对同一张头部相机图分别做离线解算和 UDP 联调
-cd heavy_arm
-./build/heavy configs/heavy.yaml ../mujoco_scene/preview/assembly/head_camera_rgb.png
+./build/heavy configs/heavy.yaml mujoco_scene/preview/assembly/head_camera_rgb.png
 python3 tests/udp_loopback.py
 ```
 
@@ -36,7 +39,7 @@ python3 tests/udp_loopback.py
 
 ## 电控如何对接
 
-使用 [configs/udp.yaml](heavy_arm/configs/udp.yaml) 的默认值时，两个进程运行在同一台机器上。电控绑定 `11551` 后周期发送实际角，建议联调时使用 100 Hz。视觉只在产生有效目标时发包，电控可独立接收，不用逐包等待。
+使用 [configs/udp.yaml](configs/udp.yaml) 的默认值时，两个进程运行在同一台机器上。电控绑定 `11551` 后周期发送实际角，建议联调时使用 100 Hz。视觉只在产生有效目标时发包，电控可独立接收，不用逐包等待。
 
 | 数据方向 | 默认源地址 | 默认目的地址 |
 | --- | --- | --- |
@@ -45,7 +48,7 @@ python3 tests/udp_loopback.py
 
 两个方向都是 **32 字节、小端 `float32[8]`、弧度**，顺序为 `L_J1 L_J2 L_J3 L_J4 R_J1 R_J2 R_J3 R_J4`。每侧依次为基座回转、肩、肘、腕。报文不含时间戳或序号，当前无法根据报文判断采样时刻和乱序。
 
-首次跟随、反馈中断或丢码后，控制器需要连续两次有效观测才发目标。没有新反馈或无法定位时不发送目标包。跨机配置、收发端口分离、测试向量与启动参数见 [UDP 协议](heavy_arm/UDP.md)。
+首次跟随、反馈中断或丢码后，控制器需要连续两次有效观测才发目标。没有新反馈或无法定位时不发送目标包。跨机配置、收发端口分离、测试向量与启动参数见 [UDP 协议](UDP.md)。
 
 ## 在 MuJoCo 里移动部件
 
@@ -54,7 +57,7 @@ python3 tests/udp_loopback.py
 ```sh
 python3.13 -m venv mujoco_scene/.venv
 mujoco_scene/.venv/bin/python -m pip install -r mujoco_scene/requirements.txt
-./heavy_arm/run_heavy.sh
+./run_heavy.sh
 ```
 
 1. 选择「双圆槽」，保持「视觉跟随」开启。左拖移动部件，右拖调整偏航，观察末端是否跟住两侧黑色槽口。
@@ -68,16 +71,16 @@ mujoco_scene/.venv/bin/python -m pip install -r mujoco_scene/requirements.txt
 - [A4 打印版](output/pdf/Heavy_ArUco_17_27_A4.pdf) · [双码 PNG](output/aruco/ArUco_17_27_146x48mm.png) · [单张 17](output/aruco/ArUco_17_48mm.png) · [单张 27](output/aruco/ArUco_27_48mm.png)
 - 装配场景使用 `DICT_4X4_50`。沿车体 X 正方向依次为 ID 17 和 27。按实际尺寸打印，关闭适应纸张，核对黑码外边长 **36 mm**、白底边长 **48 mm**、两码中心距 **98 mm**。标记贴在横板中部，外侧圆槽留给机械臂。
 - 两张码须同时可见。当前算法假设移动端水平，估计 XYZ 和偏航。装配时头部应锁定在相对机械臂基座的标定位，视觉端使用固定外参，无需接收 IMU。
-- [mujoco.yaml](heavy_arm/configs/mujoco.yaml) 保存仿真标定。实机需另测镜头内参与畸变、相机到基座外参、机械尺寸及各关节零位和正方向。`--camera` 支持 OpenCV 可直接打开的设备，海康 MVS SDK 尚未集成。仿真记录不能作为实车精度指标。
+- [mujoco.yaml](configs/mujoco.yaml) 保存仿真标定。实机需另测镜头内参与畸变、相机到基座外参、机械尺寸及各关节零位和正方向。`--camera` 支持 OpenCV 可直接打开的设备，海康 MVS SDK 尚未集成。仿真记录不能作为实车精度指标。
 
 ## 代码入口
 
 | 要修改的功能 | 位置 |
 | --- | --- |
-| C++ 单帧输入、关节反馈和目标角 | [Controller](heavy_arm/tasks/controller.hpp) · [Feedback 与 Command](heavy_arm/tasks/assembly/assembly.hpp) |
-| 双码检测、位姿解算和连续跟随 | [视觉模块](heavy_arm/tasks/vision/) |
-| 双臂逆解和装配轨迹 | [运动学](heavy_arm/tasks/arm/kinematics.cpp) · [装配状态机](heavy_arm/tasks/assembly/assembly.cpp) |
-| UDP 收发和视觉循环 | [ArmUdp](heavy_arm/io/arm_udp.hpp) · [主程序](heavy_arm/src/heavy_udp.cpp) |
+| C++ 单帧输入、关节反馈和目标角 | [Controller](tasks/controller.hpp) · [Feedback 与 Command](tasks/assembly/assembly.hpp) |
+| 双码检测、位姿解算和连续跟随 | [视觉模块](tasks/vision/) |
+| 双臂逆解和装配轨迹 | [运动学](tasks/arm/kinematics.cpp) · [装配状态机](tasks/assembly/assembly.cpp) |
+| UDP 收发和视觉循环 | [ArmUdp](io/arm_udp.hpp) · [主程序](src/heavy_udp.cpp) |
 | 仿真场景和控制器接入 | [场景与物理反馈](mujoco_scene/assembly_scene.py) · [仿真适配](mujoco_scene/heavy_backend.py) · [C++ 动态库接口](mujoco_scene/heavy_native.py) |
 
 原始 CAD、实拍视频、开发机虚拟环境和私有底盘依赖不在仓库中。可选的整车驾驶和越障功能需要另行准备外部项目，详见 [驾驶环境说明](mujoco_scene/README.md)。

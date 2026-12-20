@@ -186,7 +186,7 @@ def assembly_vision(game):
         raise ValueError("HEAVY_ARM_BACKEND 仅支持 auto、cpp 或 python")
     if choice == "cpp" or (choice == "auto" and LIBRARY.is_file()):
         if not LIBRARY.is_file():
-            raise RuntimeError("未找到 C++ 动态库，请先构建 heavy_arm")
+            raise RuntimeError("未找到 C++ 动态库，请在项目根目录运行 ./run_heavy.sh")
         return NativeVision(game)
     return Vision(game)
 

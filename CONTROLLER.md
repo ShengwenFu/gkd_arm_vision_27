@@ -1,18 +1,18 @@
 # Heavy 双臂视觉装配
 
-`heavy_arm` 按战队 `gkd_vision_26` 的 C++17、CMake、YAML 和目录习惯组织，独立构建。`heavy_core` 包含视觉伺服和装配状态机，可脱离 Python 和 MuJoCo 运行。`heavy_sim` 把控制器接入 [MuJoCo 双臂窗口](../mujoco_scene/assembly_app.py)。命令行程序 `heavy` 仅做图片和视频的离线定位、逆解与轨迹预检。两个入口都不会访问电控、相机设备或电机。
+`gkd_arm_vision_27` 按战队 `gkd_vision_26` 的 C++17、CMake、YAML 和目录习惯组织，独立构建。`heavy_core` 包含视觉伺服和装配状态机，可脱离 Python 和 MuJoCo 运行。`heavy_sim` 把控制器接入 [MuJoCo 双臂窗口](mujoco_scene/assembly_app.py)。命令行程序 `heavy` 仅做图片和视频的离线定位、逆解与轨迹预检。两个入口都不会访问电控、相机设备或电机。
 
 独立程序 `heavy_udp` 用 UDP 接收八个实测关节角，结合双码图像发送八个目标角。运行 `python3 tests/udp_loopback.py` 可以在构建后用模拟电控验证整个收发流程。电控对接请看 [双臂关节角 UDP 接口](UDP.md) 和 [地址配置](configs/udp.yaml)。原仿真窗口和离线程序不会启动 UDP 通信。
 
 ## 在仿真里使用
 
-在 `heavy_arm` 目录运行 `./run_heavy.sh`，脚本会增量编译并通过相邻项目的 `.venv` 打开调试窗口。编译后也可以双击 [启动机械臂调试.command](../mujoco_scene/启动机械臂调试.command)。窗口顶部显示 `Heavy / MuJoCo / C++` 时，C++ 负责双码定位、连续跟随、八关节逆解与限速、轨迹和完整装配流程。
+在项目根目录运行 `./run_heavy.sh`，脚本会增量编译 C++ 控制器，再使用 `mujoco_scene/.venv` 中的 Python 打开调试窗口。编译后也可以双击 [启动机械臂调试.command](mujoco_scene/启动机械臂调试.command)。窗口顶部显示 `Heavy / MuJoCo / C++` 时，C++ 负责双码定位、连续跟随、八关节逆解与限速、轨迹和完整装配流程。
 
 1. 保持「视觉跟随」开启，选择「双圆槽」，左拖平移移动端，右拖调整偏航。
 2. 观察右侧是否识别两张码，确认两臂都悬停在槽口上方。点「模拟遮挡」可检查丢码保持和恢复。
 3. 点「只吸起」检查抓取，悬停后可点「继续装配」。点「自动装配」可一次完成入槽、吸合、抬升、搬运、安装和撤臂。空格键暂停或继续。
 
-`HEAVY_ARM_BACKEND=auto` 是默认值。编译产物存在时加载 C++，未构建时使用原 Python 算法。设置 `cpp` 可以强制要求 C++，加载失败会报错。设置 `python` 可以运行原算法。`HEAVY_ARM_BUILD` 可以指定动态库所在目录，默认是 `heavy_arm/build`。
+`HEAVY_ARM_BACKEND=auto` 是默认值。编译产物存在时加载 C++，未构建时使用原 Python 算法。设置 `cpp` 可以强制要求 C++，加载失败会报错。设置 `python` 可以运行原算法。`HEAVY_ARM_BUILD` 可以指定动态库所在目录，默认是 `build`。
 
 ## 构建与离线回放
 
@@ -22,7 +22,7 @@
 cmake --preset dev-release
 cmake --build --preset dev-release -j 4
 ctest --preset dev-release
-./build/heavy configs/heavy.yaml ../mujoco_scene/preview/assembly/head_camera_rgb.png
+./build/heavy configs/heavy.yaml mujoco_scene/preview/assembly/head_camera_rgb.png
 ```
 
 用 `dev-debug` 预设构建调试版，产物位于 `build-debug/`。没有 Ninja 时可以在新的构建目录使用普通 CMake 命令。
@@ -48,9 +48,9 @@ cmake --build build-local --parallel 4
 | [tasks/arm/joint_reference.hpp](tasks/arm/joint_reference.hpp) | 每 2 ms 根据最大关节速度同步推进八个关节的参考角 |
 | [tasks/assembly/trajectory.cpp](tasks/assembly/trajectory.cpp) | 对七段轨迹分别采样 21 次做可达性预检，入槽时接受更新的视觉位姿 |
 | [tasks/assembly/assembly.cpp](tasks/assembly/assembly.cpp) | 管理装配阶段、暂停、只吸起、异常停止、双臂吸合与车端交接 |
-| [io/simulation.h](io/simulation.h) 和 [heavy_native.py](../mujoco_scene/heavy_native.py) | 通过 C 接口与 ctypes 在 C++ 和 Python 之间传递图像、观测、反馈和指令 |
-| [heavy_backend.py](../mujoco_scene/heavy_backend.py) 和 [assembly_scene.py](../mujoco_scene/assembly_scene.py) | 从 MuJoCo 读取相机外参、关节和接触反馈，执行控制器指令，模拟磁力 |
-| [assembly.py](../mujoco_scene/assembly.py) 和 [arm_scene.py](../mujoco_scene/arm_scene.py) | 提供 Python 对照控制器和双臂仿真环境 |
+| [io/simulation.h](io/simulation.h) 和 [heavy_native.py](mujoco_scene/heavy_native.py) | 通过 C 接口与 ctypes 在 C++ 和 Python 之间传递图像、观测、反馈和指令 |
+| [heavy_backend.py](mujoco_scene/heavy_backend.py) 和 [assembly_scene.py](mujoco_scene/assembly_scene.py) | 从 MuJoCo 读取相机外参、关节和接触反馈，执行控制器指令，模拟磁力 |
+| [assembly.py](mujoco_scene/assembly.py) 和 [arm_scene.py](mujoco_scene/arm_scene.py) | 提供 Python 对照控制器和双臂仿真环境 |
 
 ## 控制流程
 
@@ -66,10 +66,10 @@ cmake --build build-local --parallel 4
 
 [heavy.yaml](configs/heavy.yaml) 设置重投影误差、双码几何误差和悬停高度。`hover_m` 从吸合面起算，默认 48 mm，对应槽口上方约 33 mm。相机固定在头部，当前模型假设部件水平，使用 `DICT_4X4_50` 的 17、27 号标记。若有重复 ID 或丢失任一张码，当前观测就不能用于装配。车体坐标为 X 向右、Y 向前、Z 向上，矩阵按行存储，`T_base_camera` 将相机坐标转换到车体基座坐标。
 
-仿真启动时从场景读取固定标定、标记布局、关节限位和机械几何。跟随算法从图像估计移动端位姿。离线回放使用 [mujoco.yaml](configs/mujoco.yaml) 中的仿真参数快照。旧快照需补齐入槽深度 `insert_depth_m` 和接收座行程 `receiver_stroke_m`。修改 CAD、机位或标记布局后可在 `heavy_arm` 目录重新导出。
+仿真启动时从场景读取固定标定、标记布局、关节限位和机械几何。跟随算法从图像估计移动端位姿。离线回放使用 [mujoco.yaml](configs/mujoco.yaml) 中的仿真参数快照。旧快照需补齐入槽深度 `insert_depth_m` 和接收座行程 `receiver_stroke_m`。修改 CAD、机位或标记布局后可在项目根目录重新导出。
 
 ```sh
-../mujoco_scene/.venv/bin/python ../mujoco_scene/heavy_backend.py > build/mujoco.yaml
+mujoco_scene/.venv/bin/python mujoco_scene/heavy_backend.py > build/mujoco.yaml
 diff -u configs/mujoco.yaml build/mujoco.yaml
 ```
 
@@ -79,13 +79,13 @@ diff -u configs/mujoco.yaml build/mujoco.yaml
 
 `ctest --preset dev-release` 中的 [heavy_assembly_test](tests/assembly_test.cpp) 直接向 C++ 控制器注入观测和反馈，检查跟随、失锁重对、时间戳、暂停、关节限速、吸合失败和车端交接等行为，不需要运行仿真窗口。
 
-以下命令从 `heavy_arm` 目录开始。输出保存在构建目录，原先的演示文件会保留。
+以下命令从项目根目录开始。输出保存在构建目录，原先的演示文件会保留。
 
 ```sh
-cd ../mujoco_scene
+cd mujoco_scene
 .venv/bin/python verify_heavy_arm.py
-HEAVY_ARM_BACKEND=cpp .venv/bin/python verify_assembly.py --out ../heavy_arm/build/regression
-QT_QPA_PLATFORM=offscreen HEAVY_ARM_BACKEND=cpp .venv/bin/python verify_assembly.py --follow --out ../heavy_arm/build/regression
+HEAVY_ARM_BACKEND=cpp .venv/bin/python verify_assembly.py --out ../build/regression
+QT_QPA_PLATFORM=offscreen HEAVY_ARM_BACKEND=cpp .venv/bin/python verify_assembly.py --follow --out ../build/regression
 ```
 
 `verify_heavy_arm.py` 在相同图像上比较两种定位算法，随后给两种轨迹算法相同的目标位姿，比较 1,323 组八关节角。`verify_assembly.py` 覆盖 405 个摆位、19 组完整装配与异常中断，`--follow` 检查窗口拖动、偏航、连续跟随、停止和遮挡恢复。打开 `trials.csv` 查看各次装配，打开 `follow.csv` 查看动态跟随偏差。

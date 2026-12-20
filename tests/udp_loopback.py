@@ -10,7 +10,7 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_IMAGE = ROOT.parent / "mujoco_scene/preview/assembly/head_camera_rgb.png"
+DEFAULT_IMAGE = ROOT / "mujoco_scene/preview/assembly/head_camera_rgb.png"
 PACKET = struct.Struct("<8f")
 LOCAL = "127.0.0.1"
 

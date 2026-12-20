@@ -1,4 +1,4 @@
-"""ctypes mirror of heavy_arm/io/simulation.h. No MuJoCo, Qt or scene imports."""
+"""ctypes mirror of io/simulation.h. No MuJoCo, Qt or scene imports."""
 
 import ctypes as ct
 from enum import IntEnum
@@ -9,7 +9,7 @@ import weakref
 
 import numpy as np
 
-PROJECT = Path(__file__).resolve().parents[1] / "heavy_arm"
+PROJECT = Path(__file__).resolve().parents[1]
 BUILD = Path(os.environ.get("HEAVY_ARM_BUILD", PROJECT / "build")).resolve()
 LIBRARY = BUILD / ("libheavy_sim.dylib" if sys.platform == "darwin" else "libheavy_sim.so")
 CONFIG = PROJECT / "configs/heavy.yaml"
@@ -79,7 +79,7 @@ class ControlOutput(ct.Structure):
 def load_library():
     lib = ct.CDLL(str(LIBRARY))
     if not hasattr(lib, "heavy_control") or not hasattr(lib, "heavy_advance_reference"):
-        raise RuntimeError("动态库版本过旧，请运行 heavy_arm/run_heavy.sh 重新构建")
+        raise RuntimeError("动态库版本过旧，请在项目根目录运行 ./run_heavy.sh 重新构建")
     joints = np.ctypeslib.ndpointer(dtype=np.float64, shape=(8,), flags="C_CONTIGUOUS")
     writable_joints = np.ctypeslib.ndpointer(
         dtype=np.float64, shape=(8,), flags="C_CONTIGUOUS,WRITEABLE"
